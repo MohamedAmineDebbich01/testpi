@@ -1,0 +1,503 @@
+@import '../../../styles/abstracts/variables';
+@import '../../../styles/abstracts/mixins';
+@import '../../../styles/abstracts/animations';
+
+.hero-section {
+    position: relative;
+    padding: 140px 0 80px; // account for fixed header
+    overflow: hidden;
+    background: linear-gradient(135deg, $bg-light 0%, #ffffff 100%);
+
+    .dotted-pattern {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 300px;
+        height: 300px;
+        background-image: radial-gradient(circle, #dee2e6 1px, transparent 1px);
+        background-size: 20px 20px;
+        opacity: 0.5;
+    }
+
+    .hero-container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+
+        @media (max-width: $desktop) {
+            grid-template-columns: 1fr;
+            text-align: center;
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-image {
+                order: 1;
+                margin-bottom: 40px;
+                @include flex-center;
+            }
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+
+        .hero-title {
+            font-size: 56px;
+            margin-bottom: 20px;
+            color: $text-dark;
+
+            .highlight {
+                position: relative;
+                display: inline-block;
+                z-index: 1;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    bottom: 8px;
+                    width: 100%;
+                    height: 12px;
+                    background: rgba($yellow, 0.5);
+                    z-index: -1;
+                    border-radius: 4px;
+                }
+            }
+
+            @media (max-width: $tablet) {
+                font-size: 40px;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .feature-list {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+
+            @media (max-width: $tablet) {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .feature-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 14px;
+                color: $text-medium;
+
+                .icon {
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    background: rgba($primary-teal, 0.1);
+                    color: $primary-teal;
+                    @include flex-center;
+                    font-size: 10px;
+                }
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+
+            @media (max-width: $tablet) {
+                justify-content: center;
+            }
+
+            .btn {
+                padding: 14px 32px;
+                border-radius: 8px;
+                font-weight: 600;
+                font-size: 16px;
+                transition: all 0.3s ease;
+                border: none;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                &.btn-primary {
+                    background: linear-gradient(135deg, $pink-magenta 0%, $pink-light 100%);
+                    color: white;
+                    box-shadow: 0 4px 12px rgba($pink-magenta, 0.3);
+
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 8px 20px rgba($pink-magenta, 0.4);
+                    }
+                }
+
+                &.btn-secondary {
+                    background: white;
+                    color: $blue;
+                    border: 2px solid $blue; // Use blue var
+                    padding: 12px 30px; // adjust for border
+
+                    .play-icon {
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                        background: $blue;
+                        color: white;
+                        @include flex-center;
+                        font-size: 10px;
+                        animation: ripple 1.5s infinite;
+                    }
+
+                    &:hover {
+                        background: $blue;
+                        color: white;
+                        transform: translateY(-2px);
+
+                        .play-icon {
+                            background: white;
+                            color: $blue;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .hero-image {
+        position: relative;
+
+        .instructor-circle {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            // overflow: hidden; // Don't overflow hidden so badges can float out
+            margin: 0 auto;
+
+            @media (max-width: $tablet) {
+                width: 300px;
+                height: 300px;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                border: 10px solid white;
+                box-shadow: $shadow-lg;
+            }
+
+            .floating-element {
+                position: absolute;
+                animation: float 4s ease-in-out infinite;
+                z-index: 3;
+
+                &.badge-1 {
+                    top: 20%;
+                    right: -5%;
+                    animation-delay: 0s;
+                }
+
+                &.badge-2 {
+                    bottom: 20%;
+                    left: -5%;
+                    animation-delay: 1s;
+                }
+
+                &.icon-1 {
+                    top: 0;
+                    left: 10%;
+                    animation-delay: 2s;
+                }
+
+                &.icon-2 {
+                    bottom: 0;
+                    right: 20%;
+                    animation-delay: 3s;
+                }
+
+                .badge {
+                    background: white;
+                    padding: 12px 20px;
+                    border-radius: 12px;
+                    box-shadow: $shadow-md;
+                    font-weight: 600;
+                    white-space: nowrap;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 14px;
+
+                    &.success {
+                        i {
+                            color: $green;
+                        }
+                    }
+
+                    &.warning {
+                        i {
+                            color: $yellow;
+                        }
+                    }
+                }
+
+                .icon {
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    background: white;
+                    box-shadow: $shadow-md;
+                    @include flex-center;
+                    font-size: 20px;
+                }
+            }
+        }
+    }
+}
+
+.stats-section {
+    padding: 60px 0;
+    background: white;
+    margin-top: -40px;
+    position: relative;
+    z-index: 5;
+
+    .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+
+        @media (max-width: $tablet) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: $mobile) {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: $shadow-sm;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            &:hover {
+                transform: translateY(-8px);
+                box-shadow: $shadow-md;
+            }
+
+            .stat-icon {
+                width: 64px;
+                height: 64px;
+                margin-bottom: 16px;
+                border-radius: 12px;
+                @include flex-center;
+                font-size: 28px;
+
+                &.blue {
+                    background: rgba($blue, 0.1);
+                    color: $blue;
+                }
+
+                &.orange {
+                    background: rgba($secondary-orange, 0.1);
+                    color: $secondary-orange;
+                }
+
+                &.purple {
+                    background: rgba($purple, 0.1);
+                    color: $purple;
+                }
+
+                &.green {
+                    background: rgba($green, 0.1);
+                    color: $green;
+                }
+            }
+
+            .stat-value {
+                font-size: 32px;
+                font-weight: 700;
+                color: $text-dark;
+                margin-bottom: 4px;
+            }
+
+            .stat-label {
+                color: $text-medium;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+.courses-section {
+    padding: 100px 0;
+
+    .container {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+
+        .section-subtitle {
+            color: $primary-teal;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 16px;
+
+            .highlight {
+                color: $primary-teal;
+            }
+        }
+
+        .section-description {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    }
+
+    .course-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+
+        @media (max-width: $desktop) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: $tablet) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .center-btn {
+        text-align: center;
+        margin-top: 60px;
+
+        .btn-outline {
+            padding: 12px 32px;
+            border: 2px solid $primary-teal;
+            color: $primary-teal;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background: $primary-teal;
+                color: white;
+            }
+        }
+    }
+}
+
+.cta-banner {
+    background: linear-gradient(135deg, $primary-teal 0%, $primary-teal-light 100%);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 80px;
+    border-radius: 20px;
+    max-width: 1320px;
+    margin: 0 auto 80px;
+
+    .container {
+        display: flex;
+        justify-content: center;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+        max-width: 700px;
+
+        .cta-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            @include flex-center;
+            font-size: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            opacity: 0.95;
+            color: white;
+        }
+
+        .cta-button {
+            padding: 16px 40px;
+            background: white;
+            color: $primary-teal;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: $shadow-md;
+
+            &:hover {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: $shadow-lg;
+            }
+        }
+    }
+}
+
+@keyframes ripple {
+    0% {
+        box-shadow: 0 0 0 0 rgba($blue, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba($blue, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba($blue, 0);
+    }
+}

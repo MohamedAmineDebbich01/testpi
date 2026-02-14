@@ -1,0 +1,183 @@
+@import '../../../styles/abstracts/variables';
+@import '../../../styles/abstracts/mixins';
+
+.catalog-page {
+    padding-top: 80px; // header height
+    min-height: 100vh;
+    background: $bg-light;
+}
+
+.catalog-header {
+    background: $text-dark;
+    color: white;
+    padding: 60px 0;
+    margin-bottom: 40px;
+    text-align: center;
+
+    h1 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 18px;
+        opacity: 0.8;
+    }
+}
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    padding-bottom: 80px;
+
+    @media (max-width: 992px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.catalog-sidebar {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    height: fit-content;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    .filter-group {
+        margin-bottom: 30px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: $text-dark;
+        }
+
+        .search-box {
+            position: relative;
+
+            i {
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: $text-light;
+            }
+
+            input {
+                width: 100%;
+                padding: 10px 10px 10px 36px;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 14px;
+
+                &:focus {
+                    border-color: $primary-teal;
+                    outline: none;
+                }
+            }
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            .filter-option {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+                font-size: 14px;
+                color: $text-dark;
+
+                input[type="radio"] {
+                    accent-color: $primary-teal;
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+        }
+
+        .price-slider {
+            width: 100%;
+            accent-color: $primary-teal;
+        }
+    }
+}
+
+.catalog-content {
+    .results-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        color: $text-light;
+        font-size: 14px;
+
+        span {
+            font-weight: 600;
+            color: $text-dark;
+        }
+
+        .sort-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            select {
+                padding: 8px 12px;
+                border: 1px solid #e0e0e0;
+                border-radius: 6px;
+                background: white;
+                color: $text-dark;
+                cursor: pointer;
+                outline: none;
+
+                &:focus {
+                    border-color: $primary-teal;
+                }
+            }
+        }
+    }
+
+    .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: $text-dark;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            @include flex-center;
+
+            &:hover:not(.active) {
+                background: darken(white, 5%);
+            }
+
+            &.active {
+                background: $primary-teal;
+                color: white;
+                border-color: $primary-teal;
+            }
+        }
+    }
+}

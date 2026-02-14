@@ -1,0 +1,286 @@
+@import '../../../../styles/abstracts/variables';
+@import '../../../../styles/abstracts/mixins';
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    padding: 20px;
+}
+
+.auth-container {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    min-height: 600px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+    }
+}
+
+.auth-decoration {
+    flex: 1;
+    background: linear-gradient(135deg, $primary-teal 0%, darken($primary-teal, 15%) 100%);
+    padding: 40px;
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
+
+    .decoration-content {
+        position: relative;
+        z-index: 2;
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 40px;
+
+            i {
+                font-size: 28px;
+            }
+        }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+    }
+
+    .floating-shapes {
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: -50px;
+            right: -50px;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            left: -100px;
+        }
+    }
+}
+
+.auth-form-container {
+    flex: 1.2;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @media (max-width: 576px) {
+        padding: 40px 20px;
+    }
+
+    .auth-header {
+        margin-bottom: 30px;
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: $text-dark;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: $text-light;
+        }
+    }
+}
+
+.auth-form {
+    .form-group {
+        margin-bottom: 20px;
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: $text-dark;
+        }
+
+        .input-wrapper {
+            position: relative;
+
+            i {
+                position: absolute;
+                left: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: $text-light;
+            }
+
+            input {
+                width: 100%;
+                padding: 12px 16px 12px 44px;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 15px;
+                transition: all 0.3s ease;
+
+                &:focus {
+                    border-color: $primary-teal;
+                    box-shadow: 0 0 0 3px rgba($primary-teal, 0.1);
+                    outline: none;
+                }
+            }
+        }
+    }
+
+    .form-options {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-bottom: 30px;
+        font-size: 14px;
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: $text-light;
+
+            a {
+                color: $primary-teal;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+            input {
+                width: 16px;
+                height: 16px;
+                accent-color: $primary-teal;
+            }
+        }
+    }
+
+    .btn-primary-auth {
+        width: 100%;
+        padding: 14px;
+        background: $primary-teal;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 24px;
+
+        &:hover {
+            background: darken($primary-teal, 5%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba($primary-teal, 0.2);
+        }
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 24px;
+        color: $text-light;
+        font-size: 14px;
+
+        &::before,
+        &::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        span {
+            padding: 0 10px;
+        }
+    }
+
+    .social-login {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+
+        .btn-social {
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+            color: $text-dark;
+            cursor: pointer;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background: #f8f9fa;
+                border-color: #d0d0d0;
+            }
+
+            i {
+                font-size: 18px;
+            }
+
+            &.google i {
+                color: #db4437;
+            }
+
+            &.github i {
+                color: #333;
+            }
+        }
+    }
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: $text-light;
+
+    a {
+        color: $primary-teal;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

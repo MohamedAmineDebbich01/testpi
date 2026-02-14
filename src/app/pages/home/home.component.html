@@ -1,0 +1,129 @@
+<section class="hero-section">
+    <div class="dotted-pattern"></div>
+    <div class="container hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title" data-aos="fade-up">
+                Limitless learning at your <span class="highlight">fingertips</span>
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Online learning and teaching marketplace with 5K+ courses & 10M students. Taught by experts to help you
+                acquire new skills.
+            </p>
+
+            <div class="feature-list" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-check"></i></div>
+                    <span>Learn with experts</span>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-check"></i></div>
+                    <span>Get certificate</span>
+                </div>
+                <div class="feature-item">
+                    <div class="icon"><i class="fas fa-check"></i></div>
+                    <span>Get membership</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons" data-aos="fade-up" data-aos-delay="400">
+                <button class="btn btn-primary">Get Started</button>
+                <button class="btn btn-secondary">
+                    <div class="play-icon"><i class="fas fa-play"></i></div>
+                    Watch Video
+                </button>
+            </div>
+        </div>
+
+        <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
+            <div class="instructor-circle">
+                <img src="assets/images/instructor-hero.jpg" alt="Instructor"
+                    onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+
+                <!-- Floating Elements -->
+                <div class="floating-element badge-1">
+                    <div class="badge success">
+                        <i class="fas fa-user-graduate"></i> 450K+ Students
+                    </div>
+                </div>
+
+                <div class="floating-element badge-2">
+                    <div class="badge warning">
+                        <i class="fas fa-star"></i> 4.8 Rating
+                    </div>
+                </div>
+
+                <div class="floating-element icon-1">
+                    <div class="icon">
+                        <i class="fas fa-lightbulb" style="color: #ffc107;"></i>
+                    </div>
+                </div>
+
+                <div class="floating-element icon-2">
+                    <div class="icon">
+                        <i class="fas fa-trophy" style="color: #e91e63;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card" *ngFor="let stat of stats" data-aos="fade-up">
+                <div class="stat-icon" [ngClass]="stat.color">
+                    <i [class]="stat.icon"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">{{ stat.value }}</div>
+                    <div class="stat-label">{{ stat.label }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Courses -->
+<section class="courses-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-subtitle">Discover News</span>
+            <h2 class="section-title">Popular <span class="highlight">Courses</span></h2>
+            <p class="section-description">
+                Explore our most popular courses and learn new skills from experts.
+            </p>
+        </div>
+
+        <div class="section-actions">
+            <!-- Filter buttons could go here -->
+        </div>
+
+        <div class="course-grid">
+            <div class="course-item" *ngFor="let course of courses(); let i = index" data-aos="fade-up"
+                [attr.data-aos-delay]="i * 100">
+                <app-course-card [course]="course"></app-course-card>
+            </div>
+        </div>
+
+        <div class="center-btn">
+            <button class="btn btn-outline">Browse All Courses</button>
+        </div>
+    </div>
+</section>
+
+<!-- Become Instructor Banner -->
+<section class="cta-banner" data-aos="fade-up">
+    <!-- Use proper image path or background color -->
+    <div class="container">
+        <div class="cta-content">
+            <div class="cta-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h2>Become an Instructor</h2>
+            <p>Top instructors from around the world teach millions of students on Skillio.</p>
+            <button class="cta-button">Start Teaching Today</button>
+        </div>
+    </div>
+</section>

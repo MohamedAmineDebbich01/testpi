@@ -1,0 +1,40 @@
+<div class="course-card">
+    <div class="course-thumbnail" [ngClass]="course.category">
+        <div class="category-badge">{{ course.level }}</div>
+
+        <div class="favorite-icon" [class.favorited]="course.isFavorite" (click)="toggleFavorite($event)">
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <div class="course-icon">
+            <i [class]="course.icon"></i>
+        </div>
+    </div>
+
+    <div class="course-body">
+        <h3 class="course-title">{{ course.title }}</h3>
+        <p class="course-description">{{ course.description }}</p>
+
+        <div class="rating">
+            <div class="stars">
+                <i *ngFor="let star of [1,2,3,4,5]" class="fas fa-star star" [class.filled]="star <= course.rating"></i>
+            </div>
+            <span class="rating-value">{{ course.rating }}/5.0</span>
+            <span class="reviews">({{ course.reviewsCount }})</span>
+        </div>
+
+        <div class="course-meta">
+            <div class="meta-info">
+                <div class="meta-item">
+                    <i class="far fa-clock"></i> {{ course.duration }}
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-book-open"></i> {{ course.lecturesCount }} lectures
+                </div>
+            </div>
+            <div class="course-price">
+                ${{ course.price }}
+            </div>
+        </div>
+    </div>
+</div>

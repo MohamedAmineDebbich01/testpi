@@ -1,0 +1,53 @@
+<header class="header" [class.scrolled]="isScrolled()">
+  <div class="container">
+    <nav class="navbar">
+      <a routerLink="/" class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="logo-text">
+          <span class="edu">Skill</span><span class="port">io</span>
+        </div>
+      </a>
+
+      <div class="nav-links" [class.active]="showMobileMenu()">
+        <div class="nav-item">
+          <a routerLink="/" class="nav-link">Home</a>
+        </div>
+        <div class="nav-item">
+          <span class="nav-link">Pages <i class="fas fa-chevron-down"></i></span>
+          <div class="dropdown">
+            <a routerLink="/courses" class="dropdown-item">All Courses</a>
+            <a routerLink="/courses/1" class="dropdown-item">Course Detail</a>
+            <a routerLink="/instructors" class="dropdown-item">Instructors</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <span class="nav-link">Accounts <i class="fas fa-chevron-down"></i></span>
+          <div class="dropdown">
+            <a routerLink="/login" class="dropdown-item">Login</a>
+            <a routerLink="/register" class="dropdown-item">Register</a>
+            <a routerLink="/dashboard" class="dropdown-item">Dashboard</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search courses...">
+        <i class="fas fa-search search-icon"></i>
+      </div>
+
+      <div class="user-section">
+        <div class="notification-icon">
+          <i class="far fa-bell"></i>
+          <span class="badge">3</span>
+        </div>
+        <img src="assets/images/avatar-placeholder.jpg" alt="User" class="user-avatar">
+        <button class="btn btn-primary buy-now">Buy Now</button>
+        <button class="mobile-toggle" (click)="toggleMobileMenu()">
+          <i class="fas" [class.fa-bars]="!showMobileMenu()" [class.fa-times]="showMobileMenu()"></i>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
