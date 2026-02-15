@@ -1,0 +1,149 @@
+@import '../../../../../styles.scss';
+
+.reports-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: $space-8;
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: $space-8;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: $space-4;
+        }
+
+        .header-content {
+            h1 {
+                font-size: 32px;
+                font-weight: 800;
+                margin-bottom: $space-2;
+                color: $gray-900;
+
+                span {
+                    color: $primary-500;
+                }
+            }
+
+            p {
+                color: $gray-500;
+                font-size: 16px;
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: $space-4;
+            align-items: center;
+
+            .range-select {
+                width: 180px;
+
+                .mat-mdc-form-field-subscript-wrapper {
+                    display: none;
+                }
+            }
+
+            button {
+                height: 54px;
+                padding: 0 $space-6;
+                font-weight: 700;
+                border-radius: $radius-md;
+            }
+        }
+    }
+
+    .analytics-card {
+        border-radius: $radius-lg;
+        border: 1px solid $gray-100;
+        box-shadow: $shadow-sm;
+        height: 100%;
+
+        mat-card-header {
+            margin-bottom: $space-4;
+
+            mat-card-title {
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+            mat-card-subtitle {
+                font-size: 13px;
+            }
+        }
+    }
+
+    .chart-section {
+        margin-bottom: $space-8;
+
+        .chart-wrapper {
+            height: 400px;
+            padding: $space-2;
+        }
+    }
+
+    .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: $space-8;
+
+        .chart-wrapper-sm {
+            height: 300px;
+            padding: $space-2;
+        }
+    }
+
+    .table-card {
+        .modern-table {
+            .table-row {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr;
+                padding: $space-4;
+                border-bottom: 1px solid $gray-50;
+                align-items: center;
+
+                &.header {
+                    font-weight: 700;
+                    color: $gray-500;
+                    font-size: 12px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                }
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                .name {
+                    font-weight: 600;
+                    color: $gray-900;
+                }
+
+                .value {
+                    color: $gray-700;
+                }
+
+                .growth {
+                    font-weight: 700;
+                    font-size: 13px;
+
+                    &.positive {
+                        color: $success-500;
+                    }
+
+                    &.negative {
+                        color: $danger-500;
+                    }
+                }
+            }
+        }
+    }
+
+    .text-right {
+        text-align: right;
+    }
+}

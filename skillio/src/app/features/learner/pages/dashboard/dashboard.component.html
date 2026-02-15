@@ -1,0 +1,157 @@
+<div class="dashboard-container">
+    <!-- Welcome Header -->
+    <app-welcome-header [greeting]="'Welcome back, ' + (currentUser()?.name || 'Learner') + '! 👋'"
+        subtitle="Continue your learning journey" [avatar]="currentUser()?.avatar" />
+
+    <!-- KPI Stats Grid -->
+    <div class="stats-grid">
+        <app-stat-card icon="school" [value]="totalCourses()" label="Courses Enrolled" [trend]="15" iconColor="#4F46E5"
+            iconBgColor="#EEF2FF" />
+
+        <app-stat-card icon="trending_up" [value]="overallProgress()" label="Overall Progress" [trend]="5"
+            trendLabel="from last week" iconColor="#10B981" iconBgColor="#ECFDF5" />
+
+        <app-stat-card icon="workspace_premium" [value]="certificatesEarned()" label="Certificates Earned" [trend]="20"
+            iconColor="#F59E0B" iconBgColor="#FFFBEB" />
+
+        <app-stat-card icon="access_time" [value]="hoursLearned()" label="Hours Learned" [trend]="12"
+            iconColor="#8B5CF6" iconBgColor="#F5F3FF" />
+    </div>
+
+    <!-- Quick Actions -->
+    <mat-card class="quick-actions-card">
+        <mat-card-header>
+            <mat-card-title>Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="actions-grid">
+                <button class="action-btn" routerLink="/learner/training">
+                    <mat-icon>explore</mat-icon>
+                    <span>Browse Courses</span>
+                </button>
+                <button class="action-btn" routerLink="/learner/skills-career">
+                    <mat-icon>psychology</mat-icon>
+                    <span>Skills Assessment</span>
+                </button>
+                <button class="action-btn" routerLink="/learner/certifications">
+                    <mat-icon>workspace_premium</mat-icon>
+                    <span>My Certificates</span>
+                </button>
+                <button class="action-btn" routerLink="/learner/events">
+                    <mat-icon>event</mat-icon>
+                    <span>Upcoming Events</span>
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Main Content Grid -->
+    <div class="dashboard-grid">
+        <!-- My Courses Section -->
+        <div class="section-col">
+            <div class="section-header">
+                <h2>Continue Learning</h2>
+                <a routerLink="/learner/training" class="view-all">
+                    View All
+                    <mat-icon>arrow_forward</mat-icon>
+                </a>
+            </div>
+
+            @for (course of enrolledCourses(); track course.id) {
+            <mat-card class="course-card">
+                <div class="course-card-content">
+                    <img [src]="course.thumbnail" [alt]="course.title" class="course-thumbnail">
+                    <div class="course-info">
+                        <span class="course-category">{{ course.category }}</span>
+                        <h3 class="course-title">{{ course.title }}</h3>
+                        <p class="course-instructor">
+                            <mat-icon>person</mat-icon>
+                            {{ course.instructor }}
+                        </p>
+                        <div class="course-progress">
+                            <div class="progress-info">
+                                <span>{{ course.chaptersCompleted }} / {{ course.totalChapters }} chapters</span>
+                                <span class="progress-percent">{{ course.progressPercentage }}%</span>
+                            </div>
+                            <mat-progress-bar mode="determinate" [value]="course.progressPercentage"></mat-progress-bar>
+                        </div>
+                        <button mat-raised-button color="primary" class="continue-btn">
+                            Continue Learning
+                            <mat-icon>play_arrow</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </mat-card>
+            }
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="section-col">
+            <div class="section-header">
+                <h2>Recent Activity</h2>
+            </div>
+
+            <mat-card class="activity-card">
+                <mat-card-content>
+                    <div class="activity-feed">
+                        @for (activity of recentActivity(); track activity.id) {
+                        <div class="activity-item">
+                            <div class="activity-icon" [class]="activity.type">
+                                <mat-icon>{{ activity.icon }}</mat-icon>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-title">{{ activity.title }}</p>
+                                <p class="activity-description">{{ activity.description }}</p>
+                                <span class="activity-time">{{ activity.timestamp | date: 'short' }}</span>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Upcoming Events -->
+            <div class="section-header" style="margin-top: 32px;">
+                <h2>Upcoming Events</h2>
+                <a routerLink="/learner/events" class="view-all">
+                    View All
+                    <mat-icon>arrow_forward</mat-icon>
+                </a>
+            </div>
+
+            <mat-card class="events-card">
+                <mat-card-content>
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="day">15</span>
+                            <span class="month">Feb</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>Live Q&A with Angular Team</h4>
+                            <p>Join us for a live session discussing new features</p>
+                            <span class="event-time">
+                                <mat-icon>schedule</mat-icon>
+                                10:00 AM
+                            </span>
+                        </div>
+                    </div>
+                    <mat-divider></mat-divider>
+                    <div class="event-item">
+                        <div class="event-date">
+                            <span class="day">20</span>
+                            <span class="month">Feb</span>
+                        </div>
+                        <div class="event-info">
+                            <h4>Career Workshop: Resume Building</h4>
+                            <p>Learn how to craft the perfect resume for tech jobs</p>
+                            <span class="event-time">
+                                <mat-icon>schedule</mat-icon>
+                                2:00 PM
+                            </span>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>

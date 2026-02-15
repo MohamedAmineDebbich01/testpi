@@ -1,0 +1,104 @@
+<div class="trainer-layout">
+  <mat-toolbar color="primary" class="toolbar">
+    <button mat-icon-button (click)="toggleSidenav()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div class="logo">
+      <mat-icon>school</mat-icon>
+      <span>Skillio</span>
+    </div>
+
+    <!-- Role Switcher -->
+    <button mat-button [matMenuTriggerFor]="roleMenu" class="role-toggle">
+      <mat-icon>work</mat-icon>
+      <span>Trainer Mode</span>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+
+    <mat-menu #roleMenu="matMenu">
+      <button mat-menu-item (click)="switchToLearnerMode()">
+        <mat-icon>school</mat-icon>
+        <span>Switch to Learner Mode</span>
+      </button>
+      <mat-divider></mat-divider>
+      <div class="menu-section-title">Quick Access</div>
+      <button mat-menu-item (click)="navigateToTraining()">
+        <mat-icon>explore</mat-icon>
+        <span>Browse Courses</span>
+      </button>
+      <button mat-menu-item (click)="navigateToBlog()">
+        <mat-icon>article</mat-icon>
+        <span>Read Blog</span>
+      </button>
+      <button mat-menu-item (click)="navigateToEvents()">
+        <mat-icon>event</mat-icon>
+        <span>View Events</span>
+      </button>
+    </mat-menu>
+
+    <span class="spacer"></span>
+
+    <button mat-icon-button>
+      <mat-icon [matBadge]="5" matBadgeColor="warn">notifications</mat-icon>
+    </button>
+
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-btn">
+      @if (currentUser()?.avatar) {
+      <img [src]="currentUser()!.avatar" class="avatar" [alt]="currentUser()!.name">
+      } @else {
+      <mat-icon>account_circle</mat-icon>
+      }
+    </button>
+
+    <mat-menu #userMenu="matMenu">
+      <div class="user-menu-header">
+        @if (currentUser()?.avatar) {
+        <img [src]="currentUser()!.avatar" class="avatar-lg" [alt]="currentUser()!.name">
+        } @else {
+        <div class="avatar-placeholder">
+          <mat-icon>person</mat-icon>
+        </div>
+        }
+        <div>
+          <p class="user-name">{{ currentUser()?.name || 'Trainer' }}</p>
+          <p class="user-email">{{ currentUser()?.email || 'trainer@skillio.com' }}</p>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="navigateToProfile()">
+        <mat-icon>person</mat-icon>
+        <span>My Profile</span>
+      </button>
+      <button mat-menu-item (click)="navigateToSettings()">
+        <mat-icon>settings</mat-icon>
+        <span>Settings</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav [opened]="sidenavOpened()" [mode]="'side'" class="sidenav">
+      <nav class="nav-menu">
+        @for (item of navItems; track item.route) {
+        <a [routerLink]="item.route" routerLinkActive="active" class="nav-item">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+          @if (item.badge) {
+          <span class="badge">{{ item.badge }}</span>
+          }
+        </a>
+        }
+      </nav>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

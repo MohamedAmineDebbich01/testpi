@@ -1,0 +1,201 @@
+@import '../../../../../styles.scss';
+
+.analytics-page {
+    padding: 24px;
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+
+        h1 {
+            margin: 0;
+        }
+
+        p {
+            margin: 0;
+            color: $gray-600;
+        }
+    }
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+
+        .kpi-card {
+            padding: 16px;
+
+            .kpi-content {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .kpi-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &.primary-bg {
+                    background: #EEF2FF;
+                    color: $primary-color;
+                }
+
+                &.success-bg {
+                    background: #ECFDF5;
+                    color: $success-color;
+                }
+
+                &.warning-bg {
+                    background: #FFFBEB;
+                    color: $warning-color;
+                }
+
+                &.info-bg {
+                    background: #EFF6FF;
+                    color: #3B82F6;
+                }
+
+                mat-icon {
+                    font-size: 24px;
+                }
+            }
+
+            .kpi-info {
+                display: flex;
+                flex-direction: column;
+
+                .label {
+                    font-size: 14px;
+                    color: $gray-600;
+                }
+
+                .value {
+                    font-size: 24px;
+                    font-weight: 700;
+                    color: $gray-900;
+                }
+
+                .trend {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    font-size: 12px;
+                    font-weight: 600;
+
+                    mat-icon {
+                        font-size: 16px;
+                        height: 16px;
+                        width: 16px;
+                    }
+
+                    &.positive {
+                        color: $success-color;
+                    }
+
+                    &.negative {
+                        color: $danger-color;
+                    }
+
+                    &.neutral {
+                        color: $gray-600;
+                    }
+                }
+            }
+        }
+    }
+
+    .charts-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+        margin-bottom: 32px;
+
+        @media (max-width: 1024px) {
+            grid-template-columns: 1fr;
+        }
+
+        .chart-card {
+            min-height: 400px;
+
+            canvas {
+                max-height: 300px;
+            }
+        }
+    }
+
+    .heatmap-card {
+        padding: 24px;
+
+        .heatmap-container {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+
+            .heatmap-labels-days {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding-top: 10px; // align
+                gap: 8px; // rough
+
+                .day-label {
+                    font-size: 12px;
+                    color: $gray-600;
+                    height: 24px;
+                    display: flex;
+                    align-items: center;
+                }
+            }
+
+            .heatmap-grid {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+
+                .heatmap-row {
+                    display: flex;
+                    gap: 4px;
+                    height: 24px;
+
+                    .heatmap-cell {
+                        flex: 1;
+                        border-radius: 4px;
+                        transition: transform 0.2s;
+                        cursor: pointer;
+
+                        &:hover {
+                            transform: scale(1.1);
+                            z-index: 10;
+                            box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+                        }
+                    }
+                }
+            }
+        }
+
+        .heatmap-legend {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+            font-size: 12px;
+            color: $gray-600;
+
+            .gradient-bar {
+                width: 100px;
+                height: 8px;
+                background: linear-gradient(to right, #EEF2FF, $primary-color);
+                border-radius: 4px;
+            }
+        }
+    }
+}

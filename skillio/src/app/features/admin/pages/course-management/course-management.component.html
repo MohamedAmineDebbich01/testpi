@@ -1,0 +1,107 @@
+<div class="course-management">
+    <div class="page-header">
+        <h1>Course Management</h1>
+        <button mat-raised-button color="primary">
+            <mat-icon>add</mat-icon> Create New Course
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-row">
+        <mat-form-field appearance="outline" class="search-input">
+            <mat-icon matPrefix>search</mat-icon>
+            <mat-label>Search Courses</mat-label>
+            <input matInput placeholder="Title, Instructor...">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select>
+                <mat-option value="All">All Categories</mat-option>
+                <mat-option value="Development">Development</mat-option>
+                <mat-option value="Design">Design</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select>
+                <mat-option value="All">All Statuses</mat-option>
+                <mat-option value="Published">Published</mat-option>
+                <mat-option value="Draft">Draft</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container mat-elevation-z2">
+        <table mat-table [dataSource]="courses" matSort>
+
+            <!-- Title Column -->
+            <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Title </th>
+                <td mat-cell *matCellDef="let row">
+                    <span class="course-title">{{ row.title }}</span>
+                </td>
+            </ng-container>
+
+            <!-- Category Column -->
+            <ng-container matColumnDef="category">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Category </th>
+                <td mat-cell *matCellDef="let row"> {{ row.category }} </td>
+            </ng-container>
+
+            <!-- Instructor Column -->
+            <ng-container matColumnDef="instructor">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Instructor </th>
+                <td mat-cell *matCellDef="let row"> {{ row.instructor }} </td>
+            </ng-container>
+
+            <!-- Status Column -->
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+                <td mat-cell *matCellDef="let row">
+                    <span class="status-badge" [ngClass]="row.status.toLowerCase()">{{ row.status }}</span>
+                </td>
+            </ng-container>
+
+            <!-- Enrollments Column -->
+            <ng-container matColumnDef="enrollments">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Enrollments </th>
+                <td mat-cell *matCellDef="let row"> {{ row.enrollments | number }} </td>
+            </ng-container>
+
+            <!-- Last Updated Column -->
+            <ng-container matColumnDef="lastUpdated">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Last Updated </th>
+                <td mat-cell *matCellDef="let row"> {{ row.lastUpdated | date:'shortDate' }} </td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef> Actions </th>
+                <td mat-cell *matCellDef="let row">
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                        <button mat-menu-item (click)="editCourse(row.id)">
+                            <mat-icon>edit</mat-icon> Edit
+                        </button>
+                        <button mat-menu-item>
+                            <mat-icon>content_copy</mat-icon> Duplicate
+                        </button>
+                        <button mat-menu-item (click)="deleteCourse(row.id)" class="warn-color">
+                            <mat-icon color="warn">delete</mat-icon> Delete
+                        </button>
+                    </mat-menu>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of courses"></mat-paginator>
+    </div>
+</div>

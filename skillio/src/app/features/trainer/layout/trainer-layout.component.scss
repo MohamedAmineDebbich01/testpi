@@ -1,0 +1,176 @@
+@import '../../../../styles.scss';
+
+.trainer-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+
+    .toolbar {
+        z-index: 1000;
+        box-shadow: $shadow-sm;
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: $space-2;
+            font-weight: 700;
+            font-size: 20px;
+            color: white;
+            margin-right: $space-6;
+
+            mat-icon {
+                font-size: 28px;
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        .role-toggle {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: $radius-md;
+            padding: 0 $space-4;
+            margin-right: $space-4;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.2);
+            }
+
+            mat-icon {
+                margin: 0 $space-1;
+            }
+
+            span {
+                margin: 0 $space-1;
+            }
+        }
+
+        .user-btn {
+            .avatar {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .sidenav-container {
+        flex: 1;
+        background-color: $gray-50;
+
+        .sidenav {
+            width: 260px;
+            border-right: 1px solid $gray-200;
+            background: white;
+
+            .nav-menu {
+                padding: $space-4;
+
+                .nav-item {
+                    display: flex;
+                    align-items: center;
+                    gap: $space-3;
+                    padding: $space-3 $space-4;
+                    border-radius: $radius-md;
+                    color: $gray-600;
+                    text-decoration: none;
+                    transition: all 0.2s;
+                    margin-bottom: $space-1;
+                    font-weight: 500;
+
+                    mat-icon {
+                        font-size: 20px;
+                        width: 20px;
+                        height: 20px;
+                    }
+
+                    &:hover {
+                        background-color: $gray-50;
+                        color: $gray-900;
+                    }
+
+                    &.active {
+                        background-color: $primary-50;
+                        color: $primary-600;
+                        font-weight: 600;
+
+                        mat-icon {
+                            color: $primary-600;
+                        }
+                    }
+
+                    .badge {
+                        margin-left: auto;
+                        background-color: $danger-500;
+                        color: white;
+                        padding: 2px 8px;
+                        border-radius: $radius-full;
+                        font-size: 11px;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+
+        .main-content {
+            background-color: $gray-50;
+            padding: 0;
+        }
+    }
+}
+
+// User Menu Styles
+.user-menu-header {
+    padding: $space-4;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    background-color: $gray-50;
+
+    .avatar-lg {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .avatar-placeholder {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: $gray-300;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        mat-icon {
+            color: white;
+            font-size: 28px;
+            width: 28px;
+            height: 28px;
+        }
+    }
+
+    .user-name {
+        margin: 0;
+        font-weight: 600;
+        font-size: 14px;
+        color: $gray-900;
+    }
+
+    .user-email {
+        margin: 0;
+        font-size: 12px;
+        color: $gray-600;
+    }
+}
+
+.menu-section-title {
+    padding: $space-2 $space-4;
+    font-size: 12px;
+    font-weight: 600;
+    color: $gray-500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

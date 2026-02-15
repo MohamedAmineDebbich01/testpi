@@ -1,0 +1,36 @@
+<mat-card class="course-card" appearance="outlined">
+    <!-- Placeholder for course image - in a real app, use [src]="course.thumbnail" -->
+    <div class="card-image-wrapper">
+        <img [src]="course.thumbnail || 'assets/placeholder-course.jpg'" alt="{{course.title}}" class="card-image"
+            onerror="this.src='https://placehold.co/600x400/indigo/white?text=Skillio+Course'">
+        <div class="category-badge">{{ course.category }}</div>
+    </div>
+
+    <mat-card-header>
+        <mat-card-title class="course-title" [title]="course.title">{{ course.title }}</mat-card-title>
+        <mat-card-subtitle *ngIf="course.instructor">by {{ course.instructor }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+        <div class="rating-row" *ngIf="course.rating">
+            <mat-icon class="star-icon">star</mat-icon>
+            <span class="rating-val">{{ course.rating }}</span>
+            <span class="review-count">({{ course.reviewCount }} reviews)</span>
+        </div>
+
+        <p class="description" *ngIf="course.description">{{ course.description | slice:0:100 }}...</p>
+
+        <div class="progress-section" *ngIf="showProgress">
+            <div class="progress-info">
+                <span>{{ course.chaptersCompleted }}/{{ course.totalChapters }} Chapters</span>
+                <span>{{ course.progressPercentage }}%</span>
+            </div>
+            <mat-progress-bar mode="determinate" [value]="course.progressPercentage"></mat-progress-bar>
+        </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+        <button mat-button color="primary" *ngIf="showProgress">Resume</button>
+        <button mat-raised-button color="primary" *ngIf="showEnrollButton && !showProgress">Enroll Now</button>
+    </mat-card-actions>
+</mat-card>

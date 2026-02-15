@@ -1,0 +1,281 @@
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    background-color: #f8fafc;
+
+    .login-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+
+        @media (min-width: 1024px) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .login-hero {
+        display: none;
+        position: relative;
+        padding: 60px;
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        color: white;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+
+        @media (min-width: 1024px) {
+            display: flex;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+
+            .logo-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 2rem;
+                font-weight: 800;
+                margin-bottom: 40px;
+
+                mat-icon {
+                    font-size: 40px;
+                    height: 40px;
+                    width: 40px;
+                }
+            }
+
+            h1 {
+                font-size: 3rem;
+                font-weight: 800;
+                line-height: 1.2;
+                margin-bottom: 24px;
+            }
+
+            p {
+                font-size: 1.25rem;
+                opacity: 0.9;
+                margin-bottom: 40px;
+            }
+
+            .benefits {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    margin-bottom: 16px;
+                    font-size: 1.1rem;
+
+                    mat-icon {
+                        color: #10b981;
+                    }
+                }
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.2;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 1;
+        }
+    }
+
+    .login-form-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 440px;
+
+            .mobile-logo {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 32px;
+
+                @media (min-width: 1024px) {
+                    display: none;
+                }
+
+                mat-icon {
+                    font-size: 48px;
+                    height: 48px;
+                    width: 48px;
+                    margin-bottom: 8px;
+                }
+
+                h2 {
+                    font-weight: 800;
+                    color: #4f46e5;
+                    margin: 0;
+                }
+            }
+
+            .form-header {
+                margin-bottom: 32px;
+                text-align: center;
+
+                @media (min-width: 1024px) {
+                    text-align: left;
+                }
+
+                h1 {
+                    font-size: 2rem;
+                    font-weight: 800;
+                    color: #1e293b;
+                    margin-bottom: 8px;
+                }
+
+                p {
+                    color: #64748b;
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .login-form {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+
+            .form-loader {
+                position: absolute;
+                top: -8px;
+                left: 0;
+                right: 0;
+            }
+
+            .full-width {
+                width: 100%;
+            }
+
+            .form-actions {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 8px;
+
+                .forgot-link {
+                    color: #4f46e5;
+                    text-decoration: none;
+                    font-size: 0.875rem;
+                    font-weight: 600;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            .login-button {
+                padding: 12px;
+                font-size: 1rem;
+                font-weight: 700;
+                height: 52px;
+                border-radius: 8px;
+            }
+
+            .social-login {
+                margin-top: 32px;
+
+                .divider {
+                    position: relative;
+                    text-align: center;
+                    margin-bottom: 24px;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 50%;
+                        width: 100%;
+                        height: 1px;
+                        background-color: #e2e8f0;
+                        z-index: 1;
+                    }
+
+                    span {
+                        position: relative;
+                        background-color: #f8fafc;
+                        padding: 0 16px;
+                        color: #64748b;
+                        font-size: 0.875rem;
+                        z-index: 2;
+                    }
+                }
+
+                .social-buttons {
+                    display: flex;
+                    gap: 16px;
+
+                    button {
+                        flex: 1;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 12px;
+                        height: 48px;
+                        border-radius: 8px;
+                        font-weight: 600;
+                        color: #1e293b;
+                        background-color: white;
+
+                        img {
+                            display: block;
+                        }
+                    }
+                }
+            }
+
+            .register-prompt {
+                margin-top: 32px;
+                text-align: center;
+                color: #64748b;
+                font-size: 0.9375rem;
+
+                a {
+                    color: #4f46e5;
+                    text-decoration: none;
+                    font-weight: 700;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+    }
+}
+
+:host ::ng-deep {
+    .mat-mdc-form-field-subscript-wrapper {
+        margin-top: 4px;
+    }
+}

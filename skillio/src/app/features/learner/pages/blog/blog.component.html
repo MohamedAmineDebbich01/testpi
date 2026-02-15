@@ -1,0 +1,121 @@
+<div class="blog-container">
+    <!-- Blog Header -->
+    <header class="blog-header">
+        <div class="container">
+            <span class="header-badge">Latest Insights</span>
+            <h1>Skillio <span>Insight Center</span></h1>
+            <p>Your weekly source of tech trends, career advice, and skill mastery tips.</p>
+
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <mat-icon>search</mat-icon>
+                    <input type="text" [(ngModel)]="filters.search" (keyup)="onFilterChange()"
+                        placeholder="Search articles...">
+                </div>
+                <div class="filter-controls">
+                    <mat-form-field appearance="outline" class="category-select">
+                        <mat-select [(ngModel)]="filters.category" (selectionChange)="onFilterChange()">
+                            @for (cat of categories; track cat) {
+                            <mat-option [value]="cat">{{ cat }}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="sort-select">
+                        <mat-select [(ngModel)]="filters.sort" (selectionChange)="onFilterChange()">
+                            <mat-option value="latest">Latest First</mat-option>
+                            <mat-option value="oldest">Oldest First</mat-option>
+                            <mat-option value="popular">Most Popular</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+
+    <div class="container main-content" *ngIf="!isLoading">
+        <!-- Featured Article -->
+        <section class="featured-section" *ngIf="featuredPost">
+            <div class="featured-card">
+                <div class="featured-image">
+                    <img [src]="'https://via.placeholder.com/800x500/4F46E5/FFFFFF?text=' + featuredPost.title"
+                        [alt]="featuredPost.title">
+                    <span class="featured-badge">Featured Article</span>
+                </div>
+                <div class="featured-content">
+                    <span class="article-category">{{ featuredPost.category }}</span>
+                    <h2>{{ featuredPost.title }}</h2>
+                    <p class="excerpt">{{ featuredPost.excerpt }}</p>
+                    <div class="article-meta">
+                        <img [src]="featuredPost.author.avatar || 'https://via.placeholder.com/40x40/4F46E5/FFFFFF?text=Author'"
+                            class="author-avatar" [alt]="featuredPost.author.name">
+                        <div>
+                            <p class="author-name">{{ featuredPost.author.name }}</p>
+                            <p class="publish-date">{{ featuredPost.publishedDate | date:'longDate' }} • {{
+                                featuredPost.readTime
+                                }} min read</p>
+                        </div>
+                    </div>
+                    <button mat-raised-button color="primary" class="read-more-btn">
+                        Read Full Article
+                        <mat-icon>arrow_forward</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Articles Grid -->
+        <section class="articles-grid">
+            <div class="grid-header">
+                <h2>Latest Articles</h2>
+                <div class="view-toggle">
+                    <button mat-icon-button class="active"><mat-icon>grid_view</mat-icon></button>
+                    <button mat-icon-button><mat-icon>view_list</mat-icon></button>
+                </div>
+            </div>
+
+            <div class="grid-container">
+                @for (post of posts; track post.id) {
+                <mat-card class="article-card">
+                    <div class="card-image">
+                        <img [src]="'https://via.placeholder.com/400x250/4F46E5/FFFFFF?text=' + post.category"
+                            [alt]="post.title">
+                        <span class="category-tag">{{ post.category }}</span>
+                    </div>
+                    <mat-card-content>
+                        <h3>{{ post.title }}</h3>
+                        <p class="excerpt">{{ post.excerpt }}</p>
+                        <div class="card-footer">
+                            <div class="meta">
+                                <span class="date">{{ post.publishedDate | date:'mediumDate' }}</span>
+                                <span class="dot"></span>
+                                <span class="read-time">{{ post.readTime }} min read</span>
+                            </div>
+                            <button mat-button color="primary" class="btn-text">Read More</button>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+                }
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="newsletter-card">
+                <div class="newsletter-content">
+                    <h2>Never miss an update</h2>
+                    <p>Subscribe to our newsletter and get the latest tech insights delivered to your inbox every week.
+                    </p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button mat-raised-button color="accent">Subscribe Now</button>
+                    </form>
+                </div>
+                <div class="newsletter-image">
+                    <mat-icon>mail_outline</mat-icon>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

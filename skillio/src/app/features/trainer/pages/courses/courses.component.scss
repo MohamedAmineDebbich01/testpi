@@ -1,0 +1,181 @@
+@import '../../../../../styles.scss';
+
+.courses-page {
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            color: $gray-600;
+            margin: 0;
+        }
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+
+        .stat-card {
+            @extend .stat-card; // Uses global style but we can add specific flex behavior
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            .stat-icon {
+                font-size: 40px;
+                width: 40px;
+                height: 40px;
+                color: $primary-color;
+
+                &.success {
+                    color: $success-color;
+                }
+
+                &.warning {
+                    color: $warning-color;
+                }
+
+                &.primary {
+                    color: $primary-color;
+                }
+            }
+
+            .stat-content {
+                .stat-label {
+                    font-size: 14px;
+                    color: $gray-600;
+                    margin: 0 0 4px 0;
+                }
+
+                .stat-value {
+                    font-size: 28px;
+                    font-weight: 700;
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    .filters-section {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+
+        .search-field {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-field {
+            min-width: 200px;
+        }
+    }
+
+    .table-container {
+        background: white;
+        border-radius: $border-radius-md;
+        overflow: auto;
+        box-shadow: $shadow-sm;
+
+        .courses-table {
+            width: 100%;
+
+            .course-thumbnail {
+                width: 60px;
+                height: 40px;
+                object-fit: cover;
+                border-radius: 6px;
+            }
+
+            .course-title {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .rating {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    font-size: 12px;
+                    color: $warning-color;
+
+                    mat-icon {
+                        font-size: 16px;
+                        width: 16px;
+                        height: 16px;
+                    }
+                }
+            }
+
+            .progress-cell {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                .progress-bar {
+                    flex: 1;
+                    height: 8px;
+                    background: $gray-100;
+                    border-radius: 4px;
+                    overflow: hidden;
+                    min-width: 60px;
+
+                    .progress-fill {
+                        height: 100%;
+                        background: $primary-color;
+                        transition: width 0.3s;
+                    }
+                }
+
+                span {
+                    font-size: 12px;
+                    color: $gray-600;
+                    min-width: 30px;
+                }
+            }
+
+            .danger {
+                color: $danger-color;
+            }
+        }
+    }
+
+    .loading-state,
+    .empty-state {
+        background: white;
+        border-radius: $border-radius-md;
+        padding: 64px 32px;
+        text-align: center;
+        box-shadow: $shadow-sm;
+
+        mat-icon {
+            font-size: 64px;
+            width: 64px;
+            height: 64px;
+            color: #D1D5DB;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            color: $gray-600;
+            margin: 0 0 24px 0;
+        }
+    }
+}

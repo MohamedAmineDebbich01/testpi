@@ -1,0 +1,128 @@
+<div class="register-page">
+    <div class="register-container">
+        <!-- Left Side: Hero content -->
+        <div class="register-hero">
+            <div class="hero-content">
+                <div class="logo-wrapper">
+                    <mat-icon>school</mat-icon>
+                    <span>Skillio</span>
+                </div>
+                <h1>Elevate Your Career with Skillio</h1>
+                <p>Master new skills, connect with industry experts, and transform your future.</p>
+
+                <div class="testimonial-mini">
+                    <p>"Skillio changed my life. The quality of courses and the community support is unmatched."</p>
+                    <div class="author">
+                        <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=random" alt="User">
+                        <div>
+                            <strong>Jane Doe</strong>
+                            <span>Lead Developer at TechCorp</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+
+        <!-- Right Side: Register Form -->
+        <div class="register-form-container">
+            <div class="form-wrapper">
+                <div class="mobile-logo mat-typography">
+                    <mat-icon color="primary">school</mat-icon>
+                    <h2>Skillio</h2>
+                </div>
+
+                <div class="form-header">
+                    <h1>Create Account</h1>
+                    <p>Join our community of over 50,000 learners</p>
+                </div>
+
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+                    <mat-progress-bar *ngIf="isLoading" mode="indeterminate" class="form-loader"></mat-progress-bar>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Full Name</mat-label>
+                        <input matInput type="text" formControlName="fullName" placeholder="John Doe">
+                        <mat-icon matPrefix>person</mat-icon>
+                        <mat-error *ngIf="registerForm.get('fullName')?.hasError('required')">Full name is
+                            required</mat-error>
+                        <mat-error *ngIf="registerForm.get('fullName')?.hasError('minlength')">Name must be at least 2
+                            characters</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Email Address</mat-label>
+                        <input matInput type="email" formControlName="email" placeholder="email@example.com">
+                        <mat-icon matPrefix>email</mat-icon>
+                        <mat-error *ngIf="registerForm.get('email')?.hasError('required')">Email is required</mat-error>
+                        <mat-error *ngIf="registerForm.get('email')?.hasError('email')">Please enter a valid
+                            email</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Select Role</mat-label>
+                        <mat-select formControlName="role">
+                            <mat-option value="learner">Learner (Looking to learn)</mat-option>
+                            <mat-option value="trainer">Trainer (Looking to teach)</mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>security</mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Password</mat-label>
+                        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+                        <mat-icon matPrefix>lock</mat-icon>
+                        <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+                            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                        <mat-hint>Min. 6 characters</mat-hint>
+                        <mat-error *ngIf="registerForm.get('password')?.hasError('required')">Password is
+                            required</mat-error>
+                        <mat-error *ngIf="registerForm.get('password')?.hasError('minlength')">Password must be at least
+                            6 characters</mat-error>
+                    </mat-form-field>
+
+                    <div class="strength-meter" *ngIf="registerForm.get('password')?.value">
+                        <div class="meter-bar" [style.width.%]="getPasswordStrength()"
+                            [style.background-color]="getStrengthColor()"></div>
+                        <span class="strength-text" [style.color]="getStrengthColor()">
+                            Password Strength: {{ getPasswordStrength() === 100 ? 'Strong' : getPasswordStrength() >= 50
+                            ? 'Medium' : 'Weak'}}
+                        </span>
+                    </div>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Confirm Password</mat-label>
+                        <input matInput [type]="hideConfirmPassword ? 'password' : 'text'"
+                            formControlName="confirmPassword">
+                        <mat-icon matPrefix>lock_outline</mat-icon>
+                        <button mat-icon-button matSuffix (click)="hideConfirmPassword = !hideConfirmPassword"
+                            type="button">
+                            <mat-icon>{{hideConfirmPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                        <mat-error *ngIf="registerForm.get('confirmPassword')?.hasError('required')">Confirmation is
+                            required</mat-error>
+                        <mat-error *ngIf="registerForm.hasError('mismatch')">Passwords do not match</mat-error>
+                    </mat-form-field>
+
+                    <div class="form-actions">
+                        <mat-checkbox formControlName="acceptTerms" color="primary">
+                            I agree to the <a href="#" (click)="$event.preventDefault()" class="terms-link">Terms &
+                                Conditions</a>
+                        </mat-checkbox>
+                    </div>
+
+                    <button mat-raised-button color="primary" type="submit"
+                        [disabled]="registerForm.invalid || isLoading" class="register-button">
+                        <span *ngIf="!isLoading">Register Now</span>
+                        <span *ngIf="isLoading">Creating account...</span>
+                    </button>
+
+                    <div class="login-prompt">
+                        Already have an account? <a routerLink="/auth/login">Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

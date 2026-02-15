@@ -1,0 +1,61 @@
+.certifications-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 16px;
+
+    .section-header {
+        margin-bottom: 32px;
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: 2rem;
+            color: #111827;
+        }
+
+        p {
+            color: #6B7280;
+            font-size: 1.1rem;
+        }
+    }
+
+    .certificates-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 24px;
+
+        .cert-card {
+            .cert-preview {
+                height: 200px;
+                background-color: #F3F4F6;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-bottom: 1px solid #E5E7EB;
+
+                .placeholder-preview {
+                    text-align: center;
+                    color: #9CA3AF;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 16px;
+
+                    mat-icon {
+                        font-size: 64px;
+                        width: 64px;
+                        height: 64px;
+                    }
+
+                    span {
+                        font-weight: 600;
+                        color: #4B5563;
+                    }
+                }
+            }
+
+            mat-card-header {
+                padding-top: 16px;
+            }
+        }
+    }
+}

@@ -1,0 +1,105 @@
+<div class="login-page">
+    <div class="login-container">
+        <!-- Left Side: Hero content -->
+        <div class="login-hero">
+            <div class="hero-content">
+                <div class="logo-wrapper">
+                    <mat-icon>school</mat-icon>
+                    <span>Skillio</span>
+                </div>
+                <h1>Unlock Your Potential with Skillio</h1>
+                <p>Your journey to excellence starts here. Join thousands of learners and experts today.</p>
+
+                <ul class="benefits">
+                    <li>
+                        <mat-icon>check_circle</mat-icon>
+                        <span>Expert-led courses and workshops</span>
+                    </li>
+                    <li>
+                        <mat-icon>check_circle</mat-icon>
+                        <span>Learn at your own pace, anywhere</span>
+                    </li>
+                    <li>
+                        <mat-icon>check_circle</mat-icon>
+                        <span>Industry-recognized certifications</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="hero-overlay"></div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="login-form-container">
+            <div class="form-wrapper">
+                <div class="mobile-logo mat-typography">
+                    <mat-icon color="primary">school</mat-icon>
+                    <h2>Skillio</h2>
+                </div>
+
+                <div class="form-header">
+                    <h1>Welcome Back</h1>
+                    <p>Enter your credentials to access your account</p>
+                </div>
+
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+                    <mat-progress-bar *ngIf="isLoading" mode="indeterminate" class="form-loader"></mat-progress-bar>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Email Address</mat-label>
+                        <input matInput type="email" formControlName="email" placeholder="email@example.com">
+                        <mat-icon matPrefix>email</mat-icon>
+                        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required</mat-error>
+                        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Please enter a valid
+                            email</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Password</mat-label>
+                        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+                        <mat-icon matPrefix>lock</mat-icon>
+                        <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+                            <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is
+                            required</mat-error>
+                        <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">Password must be at least 6
+                            characters</mat-error>
+                    </mat-form-field>
+
+                    <div class="form-actions">
+                        <mat-checkbox formControlName="rememberMe" color="primary">Remember me</mat-checkbox>
+                        <a routerLink="/auth/forgot-password" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid || isLoading"
+                        class="login-button">
+                        <span *ngIf="!isLoading">Login</span>
+                        <span *ngIf="isLoading">Logging in...</span>
+                    </button>
+
+                    <div class="social-login">
+                        <div class="divider">
+                            <span>Or login with</span>
+                        </div>
+                        <div class="social-buttons">
+                            <button mat-stroked-button type="button">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_Logo.svg"
+                                    alt="Google" width="20">
+                                Google
+                            </button>
+                            <button mat-stroked-button type="button">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png"
+                                    alt="LinkedIn" width="20">
+                                LinkedIn
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="register-prompt">
+                        Don't have an account? <a routerLink="/auth/register">Sign up</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

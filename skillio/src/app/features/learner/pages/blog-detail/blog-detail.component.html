@@ -1,0 +1,48 @@
+<div class="blog-detail-container" *ngIf="post">
+    <header class="detail-header"
+        [style.background-image]="'linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(' + post.thumbnail + ')'">
+        <div class="container header-content">
+            <div class="category-meta">{{ post.category }}</div>
+            <h1>{{ post.title }}</h1>
+            <div class="post-meta">
+                <span class="author"><mat-icon>person</mat-icon> {{ post.author.name }}</span>
+                <span class="date"><mat-icon>calendar_today</mat-icon> {{ post.publishedDate | date }}</span>
+                <span class="read-time"><mat-icon>schedule</mat-icon> {{ post.readTime }} min read</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container content-grid">
+        <article class="main-content">
+            <div class="post-body">
+                <p class="excerpt">{{ post.excerpt }}</p>
+                <div class="content">
+                    <!-- Placeholder content -->
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+                        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                        laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <h2>The Importance of Advanced Skills</h2>
+                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+                        pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
+                        mollit anim id est laborum.</p>
+                </div>
+            </div>
+        </article>
+
+        <aside class="sidebar">
+            <mat-card class="author-card">
+                <mat-card-header>
+                    <div mat-card-avatar class="author-avatar">
+                        <img [src]="post.author.avatar" [alt]="post.author.name" *ngIf="post.author.avatar">
+                        <mat-icon *ngIf="!post.author.avatar">account_circle</mat-icon>
+                    </div>
+                    <mat-card-title>{{ post.author.name }}</mat-card-title>
+                    <mat-card-subtitle>{{ post.author.role || 'Industry Expert' }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>Expert contributor sharing insights on modern technologies and career growth.</p>
+                </mat-card-content>
+            </mat-card>
+        </aside>
+    </div>
+</div>

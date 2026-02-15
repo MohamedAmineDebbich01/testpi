@@ -1,0 +1,90 @@
+<mat-toolbar color="primary" class="skillio-header">
+    <button mat-icon-button class="mobile-menu-btn" aria-label="Menu">
+        <mat-icon>menu</mat-icon>
+    </button>
+
+    <a routerLink="/" class="logo">
+        <mat-icon class="logo-icon">school</mat-icon>
+        <span class="logo-text">Skillio</span>
+    </a>
+
+    <span class="nav-links desktop-only" *ngIf="currentUser$ | async as user">
+        <a mat-button [routerLink]="getDashboardLink(user.role)" routerLinkActive="active">Dashboard</a>
+        <a mat-button routerLink="/learner/training" routerLinkActive="active">Training</a>
+        <a mat-button routerLink="/learner/events" routerLinkActive="active">Events</a>
+    </span>
+
+    <span class="spacer"></span>
+
+    <div class="actions">
+        <!-- Guest Actions -->
+        <ng-container *ngIf="!(currentUser$ | async)">
+            <a mat-button routerLink="/learner/events" class="desktop-only">Events</a>
+            <a mat-button routerLink="/auth/login">Login</a>
+            <a mat-raised-button color="accent" routerLink="/auth/register" class="desktop-only">Sign Up</a>
+        </ng-container>
+
+        <!-- Authenticated Actions -->
+        <ng-container *ngIf="currentUser$ | async as user">
+            <!-- Role Switcher (Only for Trainers) -->
+            <button mat-button [matMenuTriggerFor]="roleMenu" class="role-toggle" *ngIf="isTrainer(user.role)">
+                <mat-icon>school</mat-icon>
+                <span>Learner Mode</span>
+                <mat-icon>arrow_drop_down</mat-icon>
+            </button>
+
+            <mat-menu #roleMenu="matMenu">
+                <button mat-menu-item (click)="switchToTrainerMode()">
+                    <mat-icon>work</mat-icon>
+                    <span>Switch to Trainer Mode</span>
+                </button>
+            </mat-menu>
+
+            <button mat-icon-button aria-label="Notifications" class="notification-btn">
+                <mat-icon [matBadge]="3" matBadgeColor="warn">notifications</mat-icon>
+            </button>
+
+            <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+                <img *ngIf="user.avatar" [src]="user.avatar" class="user-avatar-img" [alt]="user.name">
+                <div *ngIf="!user.avatar" class="user-avatar">{{ user.name.substring(0, 2).toUpperCase() }}</div>
+                <span class="username desktop-only">{{ user.name }}</span>
+                <mat-icon>arrow_drop_down</mat-icon>
+            </button>
+
+            <mat-menu #userMenu="matMenu" class="profile-dropdown">
+                <div class="user-menu-header">
+                    <img *ngIf="user.avatar" [src]="user.avatar" class="avatar-lg" [alt]="user.name">
+                    <div *ngIf="!user.avatar" class="avatar-placeholder">
+                        <mat-icon>person</mat-icon>
+                    </div>
+                    <div>
+                        <p class="user-name">{{ user.name }}</p>
+                        <p class="user-email">{{ user.email }}</p>
+                    </div>
+                </div>
+                <mat-divider></mat-divider>
+                <button mat-menu-item (click)="navigateToProfile()">
+                    <mat-icon>person</mat-icon>
+                    <span>My Profile</span>
+                </button>
+                <button mat-menu-item (click)="navigateToSettings()">
+                    <mat-icon>settings</mat-icon>
+                    <span>Settings</span>
+                </button>
+                <button mat-menu-item [routerLink]="getDashboardLink(user.role)">
+                    <mat-icon>dashboard</mat-icon>
+                    <span>My Dashboard</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item routerLink="/help">
+                    <mat-icon>help_outline</mat-icon>
+                    <span>Help & Support</span>
+                </button>
+                <button mat-menu-item (click)="onLogout()">
+                    <mat-icon color="warn">logout</mat-icon>
+                    <span class="warn-color">Logout</span>
+                </button>
+            </mat-menu>
+        </ng-container>
+    </div>
+</mat-toolbar>

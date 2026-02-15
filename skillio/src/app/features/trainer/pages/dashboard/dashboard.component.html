@@ -1,0 +1,176 @@
+<div class="dashboard-container">
+    <!-- Welcome Header -->
+    <app-welcome-header [greeting]="'Welcome back, ' + (currentUser()?.name || 'Trainer') + '! 👋'"
+        subtitle="Inspire and educate your students" [avatar]="currentUser()?.avatar" />
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+    <mat-progress-bar mode="indeterminate" class="loader"></mat-progress-bar>
+    }
+
+    <!-- Dashboard Content -->
+    @if (!isLoading() && stats()) {
+    <!-- KPI Stats Grid -->
+    <div class="stats-grid">
+        <app-stat-card icon="school" [value]="stats()!.activeCourses" label="Active Courses"
+            [trend]="stats()!.coursesGrowth" iconColor="#4F46E5" iconBgColor="#EEF2FF" />
+
+        <app-stat-card icon="people" [value]="stats()!.totalStudents" label="Total Students" [trend]="18"
+            trendLabel="from last month" iconColor="#10B981" iconBgColor="#ECFDF5" />
+
+        <app-stat-card icon="star" [value]="stats()!.avgRating" label="Average Rating" [trend]="3" iconColor="#F59E0B"
+            iconBgColor="#FFFBEB" />
+
+        <app-stat-card icon="workspace_premium" [value]="stats()!.certificatesIssued" label="Certificates Issued"
+            [trend]="25" iconColor="#8B5CF6" iconBgColor="#F5F3FF" />
+    </div>
+
+    <!-- Quick Actions -->
+    <mat-card class="quick-actions-card">
+        <mat-card-header>
+            <mat-card-title>Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="actions-grid">
+                <button class="action-btn" routerLink="/trainer/courses/new">
+                    <mat-icon>add_circle</mat-icon>
+                    <span>Create Course</span>
+                </button>
+                <button class="action-btn" routerLink="/trainer/students">
+                    <mat-icon>people</mat-icon>
+                    <span>View Students</span>
+                </button>
+                <button class="action-btn" routerLink="/trainer/analytics">
+                    <mat-icon>analytics</mat-icon>
+                    <span>View Analytics</span>
+                </button>
+                <button class="action-btn" routerLink="/learner/training">
+                    <mat-icon>explore</mat-icon>
+                    <span>Browse Courses</span>
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Main Content Grid -->
+    <div class="dashboard-grid">
+        <!-- My Courses Section -->
+        <div class="section-col">
+            <div class="section-header">
+                <h2>My Courses</h2>
+                <a routerLink="/trainer/courses" class="view-all">
+                    View All
+                    <mat-icon>arrow_forward</mat-icon>
+                </a>
+            </div>
+
+            <mat-card class="content-card">
+                <mat-card-content>
+                    @if (courses().length > 0) {
+                    <table mat-table [dataSource]="courses().slice(0, 5)" class="courses-table">
+                        <!-- Title Column -->
+                        <ng-container matColumnDef="title">
+                            <th mat-header-cell *matHeaderCellDef>Course</th>
+                            <td mat-cell *matCellDef="let course">
+                                <div class="course-cell">
+                                    <img [src]="course.thumbnail" [alt]="course.title">
+                                    <span>{{ course.title }}</span>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <!-- Enrolled Column -->
+                        <ng-container matColumnDef="enrolled">
+                            <th mat-header-cell *matHeaderCellDef>Students</th>
+                            <td mat-cell *matCellDef="let course">{{ course.enrolledCount }}</td>
+                        </ng-container>
+
+                        <!-- Progress Column -->
+                        <ng-container matColumnDef="progress">
+                            <th mat-header-cell *matHeaderCellDef>Avg. Progress</th>
+                            <td mat-cell *matCellDef="let course">
+                                <div class="progress-cell">
+                                    <mat-progress-bar mode="determinate"
+                                        [value]="course.avgProgress"></mat-progress-bar>
+                                    <span>{{ course.avgProgress }}%</span>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <!-- Status Column -->
+                        <ng-container matColumnDef="status">
+                            <th mat-header-cell *matHeaderCellDef>Status</th>
+                            <td mat-cell *matCellDef="let course">
+                                <span class="status-badge" [class]="course.status.toLowerCase()">
+                                    {{ course.status }}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <!-- Actions Column -->
+                        <ng-container matColumnDef="actions">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let course">
+                                <button mat-icon-button [routerLink]="['/trainer/courses', course.id, 'edit']">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    </table>
+                    } @else {
+                    <div class="empty-state">
+                        <mat-icon>school</mat-icon>
+                        <p>No courses yet. Create your first course!</p>
+                    </div>
+                    }
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="section-col">
+            <div class="section-header">
+                <h2>Recent Activity</h2>
+            </div>
+
+            <mat-card class="activity-card">
+                <mat-card-content>
+                    @if (activities().length > 0) {
+                    <div class="activity-feed">
+                        @for (activity of activities().slice(0, 6); track activity.id) {
+                        <div class="activity-item">
+                            <div class="activity-icon" [class]="activity.action">
+                                <mat-icon>
+                                    @switch (activity.action) {
+                                    @case ('enrolled') { person_add }
+                                    @case ('completed_chapter') { check_circle }
+                                    @case ('earned_certificate') { workspace_premium }
+                                    @default { notifications }
+                                    }
+                                </mat-icon>
+                            </div>
+                            <div class="activity-content">
+                                <p class="activity-text">
+                                    <strong>{{ activity.student.name }}</strong>
+                                    {{ activity.action }} in {{ activity.courseName }}
+                                </p>
+                                <span class="activity-time">{{ activity.timestamp | date: 'short' }}</span>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                    } @else {
+                    <div class="empty-state">
+                        <mat-icon>notifications_none</mat-icon>
+                        <p>No recent activity</p>
+                    </div>
+                    }
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+    }
+</div>

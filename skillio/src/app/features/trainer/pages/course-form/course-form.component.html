@@ -1,0 +1,132 @@
+<div class="course-form-container">
+    <header class="page-header">
+        <div class="header-content">
+            <button mat-icon-button routerLink="/trainer/courses" class="back-btn">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <div>
+                <h1>Create <span>New Course</span></h1>
+                <p>Follow the steps below to publish your knowledge to the world.</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button mat-button class="draft-btn">Save as Draft</button>
+            <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!courseForm.valid">
+                Publish Course
+            </button>
+        </div>
+    </header>
+
+    <mat-card class="form-card">
+        <mat-horizontal-stepper [linear]="isLinear" #stepper>
+            <!-- Step 1: Basic Information -->
+            <mat-step [stepControl]="courseForm.get('basicInfo')!">
+                <form [formGroup]="$any(courseForm.get('basicInfo'))" class="step-content">
+                    <ng-template matStepLabel>Basic Info</ng-template>
+
+                    <div class="form-grid">
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Course Title</mat-label>
+                            <input matInput formControlName="title" placeholder="e.g. Advanced Angular Masterclass">
+                            <mat-hint>Minimum 10 characters</mat-hint>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Short Subtitle</mat-label>
+                            <input matInput formControlName="subtitle" placeholder="Catchy one-liner for your course">
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Category</mat-label>
+                            <mat-select formControlName="category">
+                                @for (cat of categories; track cat) {
+                                <mat-option [value]="cat">{{ cat }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Skill Level</mat-label>
+                            <mat-select formControlName="level">
+                                @for (level of levels; track level) {
+                                <mat-option [value]="level">{{ level }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Course Description</mat-label>
+                            <textarea matInput formControlName="description" rows="6"
+                                placeholder="What will students learn?"></textarea>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="step-actions">
+                        <button mat-raised-button color="primary" matStepperNext>Next Step</button>
+                    </div>
+                </form>
+            </mat-step>
+
+            <!-- Step 2: Media & Content -->
+            <mat-step>
+                <ng-template matStepLabel>Curriculum & Media</ng-template>
+                <div class="step-content">
+                    <div class="upload-placeholder">
+                        <mat-icon>cloud_upload</mat-icon>
+                        <h3>Upload Course Thumbnail</h3>
+                        <p>PNG or JPG, Recommended 16:9 ratio (min. 1280x720px)</p>
+                        <button mat-stroked-button color="primary">Browse Files</button>
+                    </div>
+
+                    <div class="curriculum-builder">
+                        <div class="section-title">
+                            <h3>Course Sections</h3>
+                            <button mat-button color="primary"><mat-icon>add</mat-icon> Add Section</button>
+                        </div>
+
+                        <div class="empty-curriculum">
+                            <mat-icon>list_alt</mat-icon>
+                            <p>You haven't added any curriculum sections yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button mat-button matStepperPrevious>Back</button>
+                        <button mat-raised-button color="primary" matStepperNext>Next Step</button>
+                    </div>
+                </div>
+            </mat-step>
+
+            <!-- Step 3: Pricing & Settings -->
+            <mat-step [stepControl]="courseForm.get('pricing')!">
+                <form [formGroup]="$any(courseForm.get('pricing'))" class="step-content">
+                    <ng-template matStepLabel>Pricing</ng-template>
+
+                    <div class="pricing-grid">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Base Price</mat-label>
+                            <input matInput type="number" formControlName="price" placeholder="0.00">
+                            <span matPrefix>$&nbsp;</span>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Discount Price (Optional)</mat-label>
+                            <input matInput type="number" formControlName="discountPrice" placeholder="0.00">
+                            <span matPrefix>$&nbsp;</span>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="settings-box">
+                        <h3>Publishing Settings</h3>
+                        <p>Ensure your course meets our quality standards before publishing.</p>
+                    </div>
+
+                    <div class="step-actions">
+                        <button mat-button matStepperPrevious>Back</button>
+                        <button mat-raised-button color="primary" (click)="onSubmit()">Finish & Publish</button>
+                    </div>
+                </form>
+            </mat-step>
+        </mat-horizontal-stepper>
+    </mat-card>
+</div>

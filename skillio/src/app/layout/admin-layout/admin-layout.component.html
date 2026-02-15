@@ -1,0 +1,121 @@
+<div class="admin-layout">
+    <mat-toolbar color="primary" class="toolbar">
+        <button mat-icon-button (click)="toggleSidenav()">
+            <mat-icon>menu</mat-icon>
+        </button>
+
+        <div class="logo">
+            <mat-icon>shield</mat-icon>
+            <span>Skillio Admin</span>
+        </div>
+
+        <!-- Role Switcher -->
+        <button mat-button [matMenuTriggerFor]="roleMenu" class="role-toggle">
+            <mat-icon>admin_panel_settings</mat-icon>
+            <span>Admin Console</span>
+            <mat-icon>arrow_drop_down</mat-icon>
+        </button>
+
+        <mat-menu #roleMenu="matMenu">
+            <button mat-menu-item (click)="switchToLearnerMode()">
+                <mat-icon>school</mat-icon>
+                <span>Switch to Learner View</span>
+            </button>
+            <mat-divider></mat-divider>
+            <div class="menu-section-title">Admin Quick Access</div>
+            <button mat-menu-item routerLink="/admin/courses">
+                <mat-icon>library_books</mat-icon>
+                <span>Course Management</span>
+            </button>
+            <button mat-menu-item routerLink="/admin/reports">
+                <mat-icon>analytics</mat-icon>
+                <span>Platform Reports</span>
+            </button>
+        </mat-menu>
+
+        <span class="spacer"></span>
+
+        <button mat-icon-button>
+            <mat-icon [matBadge]="12" matBadgeColor="warn">notifications</mat-icon>
+        </button>
+
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-btn">
+            @if (currentUser()?.avatar) {
+            <img [src]="currentUser()!.avatar" class="avatar" [alt]="currentUser()!.name">
+            } @else {
+            <mat-icon>account_circle</mat-icon>
+            }
+        </button>
+
+        <mat-menu #userMenu="matMenu">
+            <div class="user-menu-header">
+                @if (currentUser()?.avatar) {
+                <img [src]="currentUser()!.avatar" class="avatar-lg" [alt]="currentUser()!.name">
+                } @else {
+                <div class="avatar-placeholder">
+                    <mat-icon>person</mat-icon>
+                </div>
+                }
+                <div>
+                    <p class="user-name">{{ currentUser()?.name || 'Administrator' }}</p>
+                    <p class="user-email">{{ currentUser()?.email || 'admin@skillio.com' }}</p>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="navigateToProfile()">
+                <mat-icon>person</mat-icon>
+                <span>System Profile</span>
+            </button>
+            <button mat-menu-item (click)="navigateToSettings()">
+                <mat-icon>settings</mat-icon>
+                <span>Global Settings</span>
+            </button>
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="logout()">
+                <mat-icon>logout</mat-icon>
+                <span>Logout</span>
+            </button>
+        </mat-menu>
+    </mat-toolbar>
+
+    <mat-sidenav-container class="sidenav-container">
+        <mat-sidenav [opened]="isSidenavOpen()" [mode]="'side'" class="sidenav">
+            <nav class="nav-menu">
+                <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+                    <mat-icon>dashboard</mat-icon>
+                    <span>Dashboard</span>
+                </a>
+                <a routerLink="/admin/courses" routerLinkActive="active" class="nav-item">
+                    <mat-icon>library_books</mat-icon>
+                    <span>Manage Courses</span>
+                </a>
+                <a routerLink="/admin/users" routerLinkActive="active" class="nav-item">
+                    <mat-icon>people</mat-icon>
+                    <span>User Directory</span>
+                </a>
+                <a routerLink="/admin/reports" routerLinkActive="active" class="nav-item">
+                    <mat-icon>analytics</mat-icon>
+                    <span>Financial Reports</span>
+                </a>
+                <mat-divider class="my-2"></mat-divider>
+                <a routerLink="/admin/gestion-entreprise" routerLinkActive="active" class="nav-item">
+                    <mat-icon>business</mat-icon>
+                    <span>Gestion Entreprise</span>
+                </a>
+                <a routerLink="/admin/abonnement-paiement" routerLinkActive="active" class="nav-item">
+                    <mat-icon>payment</mat-icon>
+                    <span>Abonnement & Paiement</span>
+                </a>
+                <mat-divider class="my-2"></mat-divider>
+                <a routerLink="/settings" routerLinkActive="active" class="nav-item">
+                    <mat-icon>settings</mat-icon>
+                    <span>General Settings</span>
+                </a>
+            </nav>
+        </mat-sidenav>
+
+        <mat-sidenav-content class="main-content">
+            <router-outlet></router-outlet>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>

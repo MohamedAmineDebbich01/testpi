@@ -1,0 +1,170 @@
+@import '../../../../../styles.scss';
+
+.quick-actions-card {
+    margin-bottom: $space-8;
+
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: $space-4;
+        margin-top: $space-4;
+
+        .action-btn {
+            background: $gray-50;
+            border: 1px solid $gray-200;
+            border-radius: $radius-lg;
+            padding: $space-5;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: $space-2;
+
+            mat-icon {
+                font-size: 32px;
+                width: 32px;
+                height: 32px;
+                color: $primary-500;
+            }
+
+            span {
+                display: block;
+                font-size: 14px;
+                font-weight: 500;
+                color: $gray-900;
+            }
+
+            &:hover {
+                background: $primary-500;
+                border-color: $primary-500;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+
+                mat-icon,
+                span {
+                    color: white;
+                }
+            }
+        }
+    }
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-8;
+
+    @media (min-width: 1024px) {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .section-col {
+        display: flex;
+        flex-direction: column;
+        gap: $space-5;
+    }
+
+    .chart-card {
+        .chart-container {
+            padding: $space-4;
+        }
+    }
+
+    .chart-controls {
+        display: flex;
+        gap: $space-2;
+
+        button {
+            border-radius: $radius-full;
+            font-size: 13px;
+            font-weight: 600;
+
+            &.active {
+                background-color: $primary-50;
+                color: $primary-600;
+            }
+        }
+    }
+
+    .activity-card {
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+
+            .activity-item {
+                display: flex;
+                gap: $space-4;
+                padding: $space-4 0;
+                border-bottom: 1px solid $gray-100;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                .activity-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+
+                    &.enrollment {
+                        background: $primary-50;
+                        color: $primary-500;
+                    }
+
+                    &.milestone {
+                        background: $success-50;
+                        color: $success-500;
+                    }
+
+                    &.support {
+                        background: $danger-50;
+                        color: $danger-500;
+                    }
+
+                    &.blog {
+                        background: #F5F3FF;
+                        color: #8B5CF6;
+                    }
+
+                    mat-icon {
+                        font-size: 20px;
+                        width: 20px;
+                        height: 20px;
+                    }
+                }
+
+                .activity-content {
+                    flex: 1;
+
+                    .activity-text {
+                        font-size: 14px;
+                        color: $gray-900;
+                        margin: 0 0 4px 0;
+
+                        strong {
+                            font-weight: 600;
+                            margin-right: 4px;
+                        }
+                    }
+
+                    .activity-time {
+                        font-size: 12px;
+                        color: $gray-500;
+                    }
+                }
+            }
+        }
+
+        .view-all-btn {
+            width: 100%;
+            margin-top: $space-4;
+            font-weight: 600;
+        }
+    }
+}

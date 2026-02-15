@@ -1,0 +1,73 @@
+.skillio-footer {
+    background-color: #1F2937;
+    color: #F3F4F6;
+    padding: 64px 0 24px;
+    font-size: 0.95rem;
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        color: white;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+
+    p {
+        color: #9CA3AF;
+        line-height: 1.5;
+    }
+
+    h4 {
+        color: #9CA3AF;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.25rem;
+        font-weight: 600;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            margin-bottom: 0.75rem;
+        }
+
+        a {
+            color: #D1D5DB;
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover {
+                color: white;
+            }
+        }
+    }
+
+    .footer-cols {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 64px;
+
+        @media(max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+    }
+
+    .footer-bottom {
+        border-top: 1px solid #374151;
+        padding-top: 24px;
+        text-align: center;
+        color: #6B7280;
+        font-size: 0.875rem;
+    }
+}

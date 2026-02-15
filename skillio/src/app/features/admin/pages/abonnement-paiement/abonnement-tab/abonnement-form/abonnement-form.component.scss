@@ -1,0 +1,68 @@
+@import '../../../../../../styles.scss';
+
+.abonnement-form-container {
+  form {
+    display: flex;
+    flex-direction: column;
+
+    mat-dialog-content {
+      max-height: 600px;
+      overflow-y: auto;
+      padding: $space-6;
+    }
+
+    mat-dialog-actions {
+      padding: $space-4;
+      border-top: 1px solid $gray-200;
+      gap: $space-3;
+    }
+  }
+
+  .form-section {
+    margin-bottom: $space-8;
+
+    h3 {
+      font-size: $h3-size;
+      font-weight: $h3-weight;
+      margin: 0 0 $space-4 0;
+      color: $gray-900;
+    }
+  }
+
+  .full-width {
+    width: 100%;
+    margin-bottom: $space-4;
+  }
+
+  .form-row {
+    display: flex;
+    gap: $space-4;
+
+    .half-width {
+      flex: 1;
+      margin-bottom: $space-4;
+    }
+  }
+
+  .features-input {
+    display: flex;
+    gap: $space-2;
+    align-items: flex-end;
+    margin-bottom: $space-4;
+
+    mat-form-field {
+      flex: 1;
+    }
+  }
+
+  .features-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  .spinner {
+    display: inline-block;
+    margin-right: $space-2;
+  }
+}

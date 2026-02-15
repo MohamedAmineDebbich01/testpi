@@ -1,0 +1,125 @@
+<div class="catalogue-container">
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <h1>Explore <span>Training Catalogue</span></h1>
+            <p>Choose from over 500+ courses and start your learning journey today.</p>
+        </div>
+        <div class="search-bar">
+            <mat-icon>search</mat-icon>
+            <input type="text" [(ngModel)]="searchQuery" placeholder="What do you want to learn today?">
+        </div>
+    </header>
+
+    <mat-sidenav-container class="catalogue-layout">
+        <mat-sidenav mode="side" opened class="filter-sidenav">
+            <div class="filter-section">
+                <h3>Categories</h3>
+                <mat-form-field appearance="outline">
+                    <mat-select [(ngModel)]="selectedCategory">
+                        <mat-option value="All">All Categories</mat-option>
+                        @for (cat of categories; track cat) {
+                        <mat-option [value]="cat">{{ cat }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="filter-section">
+                <h3>Skill Level</h3>
+                <mat-form-field appearance="outline">
+                    <mat-select [(ngModel)]="selectedLevel">
+                        <mat-option value="All">All Levels</mat-option>
+                        @for (level of levels; track level) {
+                        <mat-option [value]="level">{{ level }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="filter-section">
+                <h3>Ratings</h3>
+                <div class="rating-filters">
+                    <mat-checkbox>4.5 & Up</mat-checkbox>
+                    <mat-checkbox>4.0 & Up</mat-checkbox>
+                    <mat-checkbox>3.5 & Up</mat-checkbox>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h3>Duration</h3>
+                <div class="duration-filters">
+                    <mat-checkbox>0-2 Hours</mat-checkbox>
+                    <mat-checkbox>3-6 Hours</mat-checkbox>
+                    <mat-checkbox>7-16 Hours</mat-checkbox>
+                    <mat-checkbox>17+ Hours</mat-checkbox>
+                </div>
+            </div>
+        </mat-sidenav>
+
+        <mat-sidenav-content class="catalogue-content">
+            <div class="content-header">
+                <p class="results-count">{{ filteredCourses.length }} Results found</p>
+                <div class="sort-controls">
+                    <span>Sort by:</span>
+                    <mat-form-field appearance="outline" class="sort-select">
+                        <mat-select value="popular">
+                            <mat-option value="popular">Most Popular</mat-option>
+                            <mat-option value="newest">Newest</mat-option>
+                            <mat-option value="price-low">Price: Low to High</mat-option>
+                            <mat-option value="price-high">Price: High to Low</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="courses-grid">
+                @for (course of filteredCourses; track course.id) {
+                <div class="course-card-enhanced">
+                    <div class="card-image">
+                        <img [src]="'https://via.placeholder.com/320x180/4F46E5/FFFFFF?text=' + course.category"
+                            [alt]="course.title">
+                        <span class="level-badge" [class]="course.skillLevel.toLowerCase()">{{ course.skillLevel
+                            }}</span>
+                        <button mat-icon-button class="wishlist-btn">
+                            <mat-icon>favorite_border</mat-icon>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <span class="category">{{ course.category }}</span>
+                        <h3 class="title">{{ course.title }}</h3>
+                        <p class="instructor">By {{ course.instructor }}</p>
+                        <div class="rating">
+                            <span class="rating-value">{{ course.rating }}</span>
+                            <div class="stars">
+                                <mat-icon>star</mat-icon>
+                                <mat-icon>star</mat-icon>
+                                <mat-icon>star</mat-icon>
+                                <mat-icon>star</mat-icon>
+                                <mat-icon>star_half</mat-icon>
+                            </div>
+                            <span class="reviews">({{ course.reviewCount }})</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">\${{ course.price }}</span>
+                            <button mat-raised-button color="primary" class="enroll-btn">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+
+            @if (filteredCourses.length === 0) {
+            <div class="empty-state">
+                <mat-icon>search_off</mat-icon>
+                <h3>No courses found</h3>
+                <p>Try adjusting your filters or search query.</p>
+                <button mat-stroked-button color="primary"
+                    (click)="searchQuery = ''; selectedCategory = 'All'; selectedLevel = 'All'">
+                    Clear all filters
+                </button>
+            </div>
+            }
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>

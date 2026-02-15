@@ -1,0 +1,122 @@
+<div class="landing-page">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="badge">#1 Learning Platform for Tech</span>
+                <h1>Master New Skills with <span>Skillio</span></h1>
+                <p>Advance your career with courses from industry experts. Join over 50,000 students learning the latest
+                    in development, design, and business.</p>
+                <div class="hero-actions">
+                    <button mat-raised-button color="primary" routerLink="/auth/register" class="cta-btn">
+                        Get Started for Free
+                        <mat-icon>arrow_forward</mat-icon>
+                    </button>
+                    <button mat-stroked-button routerLink="/learner/training" class="secondary-btn">
+                        Browse Catalogue
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>500+</strong>
+                        <span>Courses</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong>50k+</strong>
+                        <span>Students</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <strong>4.8/5</strong>
+                        <span>Avg Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-blob"></div>
+                <div class="visual-card c1">
+                    <mat-icon>analytics</mat-icon>
+                    <div>
+                        <span>Data Science</span>
+                        <strong>+45% Career Growth</strong>
+                    </div>
+                </div>
+                <div class="visual-card c2">
+                    <mat-icon>code</mat-icon>
+                    <div>
+                        <span>Web Dev</span>
+                        <strong>Intermediate to Pro</strong>
+                    </div>
+                </div>
+                <div class="visual-card c3">
+                    <mat-icon>brush</mat-icon>
+                    <div>
+                        <span>UI/UX Design</span>
+                        <strong>Master Figma & AutoLayout</strong>
+                    </div>
+                </div>
+                <img src="https://via.placeholder.com/600x400/4F46E5/FFFFFF?text=Learning+Platform"
+                    alt="Skillio Platform" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container text-center">
+            <h2 class="section-title">Why Choose <span>Skillio</span>?</h2>
+            <p class="section-subtitle">We provide a premium learning experience tailored to your career goals.</p>
+
+            <div class="features-grid">
+                @for (feature of features; track feature.title) {
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <mat-icon>{{ feature.icon }}</mat-icon>
+                    </div>
+                    <h3>{{ feature.title }}</h3>
+                    <p>{{ feature.description }}</p>
+                </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to start your journey?</h2>
+            <p>Join thousands of learners worldwide and gain the skills you need to succeed in the modern workforce.</p>
+            <button mat-raised-button color="accent" routerLink="/auth/register">
+                Join Skillio Today
+            </button>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title text-center">Trusted by <span>Modern Professionals</span></h2>
+            <div class="testimonials-grid">
+                @for (testimonial of testimonials; track testimonial.name) {
+                <mat-card class="testimonial-card">
+                    <mat-card-content>
+                        <div class="quote-icon">
+                            <mat-icon>format_quote</mat-icon>
+                        </div>
+                        <p class="content">{{ testimonial.content }}</p>
+                        <div class="user-info">
+                            <img src="https://via.placeholder.com/48x48/4F46E5/FFFFFF?text=User" class="avatar"
+                                [alt]="testimonial.name">
+                            <div>
+                                <h4>{{ testimonial.name }}</h4>
+                                <span>{{ testimonial.role }}</span>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+                }
+            </div>
+        </div>
+    </section>
+</div>

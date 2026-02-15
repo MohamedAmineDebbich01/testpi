@@ -1,0 +1,94 @@
+<div class="abonnement-form-container">
+    <h2 mat-dialog-title>{{ mode === 'create' ? 'Create New Plan' : 'Edit Plan' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-dialog-content>
+            <div class="form-section">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Plan Name</mat-label>
+                    <input matInput formControlName="name" placeholder="e.g., Professional Plan" required>
+                    @if (form.get('name')?.hasError('required')) {
+                        <mat-error>Plan name is required</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" placeholder="Describe this plan..." rows="3"></textarea>
+                </mat-form-field>
+
+                <div class="form-row">
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Duration (months)</mat-label>
+                        <input matInput type="number" formControlName="duration" required>
+                        @if (form.get('duration')?.hasError('required')) {
+                            <mat-error>Duration is required</mat-error>
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Price (€)</mat-label>
+                        <input matInput type="number" formControlName="price" required>
+                        @if (form.get('price')?.hasError('required')) {
+                            <mat-error>Price is required</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Features</h3>
+                <div class="features-input">
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Add Feature</mat-label>
+                        <input matInput 
+                               [(ngModel)]="newFeature"
+                               (keyup.enter)="addFeature()"
+                               placeholder="Type feature and press Enter">
+                    </mat-form-field>
+                    <button mat-icon-button type="button" (click)="addFeature()" color="primary">
+                        <mat-icon>add</mat-icon>
+                    </button>
+                </div>
+
+                @if (featuresArray.length > 0) {
+                    <div class="features-list">
+                        @for (feature of featuresArray.controls; track $index) {
+                            <mat-chip-set>
+                                <mat-chip selected>
+                                    {{ featuresArray.at($index).value }}
+                                    <button mat-icon-button matChipRemove (click)="removeFeature($index)">
+                                        <mat-icon>cancel</mat-icon>
+                                    </button>
+                                </mat-chip>
+                            </mat-chip-set>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="form-section">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Status</mat-label>
+                    <mat-select formControlName="status">
+                        <mat-option value="active">Active</mat-option>
+                        <mat-option value="inactive">Inactive</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </mat-dialog-content>
+
+        <mat-dialog-actions align="end">
+            <button mat-button (click)="onCancel()" type="button" [disabled]="isLoading()">
+                Cancel
+            </button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || isLoading()">
+                @if (isLoading()) {
+                    <mat-spinner diameter="20" class="spinner"></mat-spinner>
+                } @else {
+                    {{ mode === 'create' ? 'Create' : 'Update' }}
+                }
+            </button>
+        </mat-dialog-actions>
+    </form>
+</div>

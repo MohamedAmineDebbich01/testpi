@@ -1,0 +1,67 @@
+<div class="skills-career-container">
+    <div class="section-header">
+        <h1>Skills & Career Path</h1>
+        <p>Track your professional growth and plan your next career move.</p>
+    </div>
+
+    <!-- Career Roadmap -->
+    <section class="career-roadmap">
+        <h2>Career Path: Frontend Architect</h2>
+        <div class="timeline">
+            <div class="milestone-card" *ngFor="let milestone of milestones"
+                [class.achieved]="milestone.status === 'Achieved'">
+                <div class="icon-wrapper">
+                    <mat-icon>{{ milestone.status === 'Achieved' ? 'check_circle' : 'radio_button_unchecked'
+                        }}</mat-icon>
+                </div>
+                <mat-card>
+                    <mat-card-header>
+                        <mat-card-title>{{ milestone.title }}</mat-card-title>
+                        <mat-card-subtitle>{{ milestone.status }}</mat-card-subtitle>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <p>{{ milestone.description }}</p>
+                        <div class="required-skills">
+                            <span class="skill-tag" *ngFor="let skill of milestone.requiredSkills">{{ skill }}</span>
+                        </div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section class="skills-section">
+        <div class="section-header-row">
+            <h2>Current Skills</h2>
+            <button mat-stroked-button color="primary">Add New Skill</button>
+        </div>
+
+        <div class="skills-grid">
+            <mat-card *ngFor="let skill of skills" class="skill-card">
+                <mat-card-header>
+                    <div mat-card-avatar class="skill-icon" [ngClass]="getSkillTypeColor(skill.type)">
+                        {{ skill.name.charAt(0) }}
+                    </div>
+                    <mat-card-title>{{ skill.name }}</mat-card-title>
+                    <mat-card-subtitle>{{ skill.type }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                    <p>{{ skill.description }}</p>
+                    <div class="proficiency-container">
+                        <div class="proficiency-label">
+                            <span>Proficiency</span>
+                            <span>{{ skill.proficiency }}%</span>
+                        </div>
+                        <mat-progress-bar mode="determinate" [value]="skill.proficiency"
+                            [color]="getSkillTypeColor(skill.type) === 'primary' ? 'primary' : 'accent'"></mat-progress-bar>
+                    </div>
+                    <p class="last-activity">Last activity: {{ skill.lastActivity | date }}</p>
+                </mat-card-content>
+                <mat-card-actions align="end">
+                    <button mat-button color="primary">Drill Down</button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </section>
+</div>

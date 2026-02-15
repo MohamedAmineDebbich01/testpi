@@ -1,0 +1,36 @@
+<div class="certifications-container">
+    <div class="section-header">
+        <h1>My Certificates</h1>
+        <p>Showcase your achievements and verify your skills.</p>
+    </div>
+
+    <div class="certificates-grid">
+        <mat-card *ngFor="let cert of certificates" class="cert-card">
+            <div class="cert-preview">
+                <div class="placeholder-preview">
+                    <mat-icon>workspace_premium</mat-icon>
+                    <span>{{ cert.title }}</span>
+                </div>
+            </div>
+
+            <mat-card-header>
+                <mat-card-title>{{ cert.title }}</mat-card-title>
+                <mat-card-subtitle>Issued by {{ cert.issuer }} on {{ cert.issueDate | date }}</mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-actions align="end">
+                <button mat-button color="primary" (click)="downloadCert(cert.id)">
+                    <mat-icon>download</mat-icon> Download
+                </button>
+                <button mat-icon-button [matMenuTriggerFor]="shareMenu">
+                    <mat-icon>share</mat-icon>
+                </button>
+                <mat-menu #shareMenu="matMenu">
+                    <button mat-menu-item (click)="shareCert('linkedin')">LinkedIn</button>
+                    <button mat-menu-item (click)="shareCert('twitter')">Twitter</button>
+                    <button mat-menu-item (click)="shareCert('copy')">Copy Link</button>
+                </mat-menu>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>

@@ -1,0 +1,173 @@
+.skills-career-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 16px;
+
+    .section-header {
+        margin-bottom: 48px;
+
+        h1 {
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #6B7280;
+        }
+    }
+
+    .section-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+
+        h2 {
+            margin: 0;
+        }
+    }
+
+    .career-roadmap {
+        margin-bottom: 64px;
+        position: relative;
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+
+        .timeline {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-bottom: 24px;
+
+            &::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: #f1f1f1;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 4px;
+            }
+        }
+
+        .milestone-card {
+            min-width: 300px;
+            flex: 0 0 auto;
+            position: relative;
+
+            .icon-wrapper {
+                position: absolute;
+                top: -12px;
+                left: 16px;
+                z-index: 2;
+                background-color: white;
+                border-radius: 50%;
+
+                mat-icon {
+                    font-size: 32px;
+                    width: 32px;
+                    height: 32px;
+                    color: #9CA3AF;
+                }
+            }
+
+            &.achieved .icon-wrapper mat-icon {
+                color: #10B981;
+            }
+
+            mat-card {
+                margin-top: 16px;
+                border: 1px solid #E5E7EB;
+                box-shadow: none;
+
+                mat-card-header {
+                    padding-top: 24px;
+                }
+
+                mat-card-subtitle {
+                    color: #F59E0B;
+                    font-weight: 500;
+                }
+            }
+
+            &.achieved mat-card mat-card-subtitle {
+                color: #10B981;
+            }
+
+            .required-skills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 16px;
+
+                .skill-tag {
+                    background-color: #F3F4F6;
+                    color: #4B5563;
+                    padding: 4px 8px;
+                    border-radius: 4px;
+                    font-size: 0.75rem;
+                }
+            }
+        }
+    }
+
+    .skills-section {
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            .skill-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #E0E7FF;
+                color: #4F46E5;
+                font-weight: bold;
+
+                &.primary {
+                    background-color: #E0E7FF;
+                    color: #4F46E5;
+                }
+
+                &.accent {
+                    background-color: #D1FAE5;
+                    color: #10B981;
+                }
+
+                &.warn {
+                    background-color: #FEE2E2;
+                    color: #EF4444;
+                }
+            }
+
+            .proficiency-container {
+                margin: 16px 0;
+
+                .proficiency-label {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 0.85rem;
+                    color: #6B7280;
+                    margin-bottom: 4px;
+                }
+            }
+
+            .last-activity {
+                font-size: 0.8rem;
+                color: #9CA3AF;
+                margin-top: 8px;
+            }
+        }
+    }
+}

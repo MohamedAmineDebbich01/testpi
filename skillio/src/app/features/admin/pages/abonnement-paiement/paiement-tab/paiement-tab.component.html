@@ -1,0 +1,137 @@
+<div class="paiement-tab">
+    <!-- Summary Section -->
+    <div class="summary-section">
+        <h2>Payment Summary</h2>
+        <div class="stat-cards-grid">
+            @if (summary(); as sum) {
+                <app-stat-card
+                    label="Total Collected"
+                    [value]="sum.totalCollected"
+                    icon="check_circle"
+                    iconColor="#10B981"
+                    iconBgColor="#ECFDF5">
+                </app-stat-card>
+                <app-stat-card
+                    label="Pending"
+                    [value]="sum.pendingAmount"
+                    icon="schedule"
+                    iconColor="#F59E0B"
+                    iconBgColor="#FFFBEB">
+                </app-stat-card>
+                <app-stat-card
+                    label="Failed"
+                    [value]="sum.failedAmount"
+                    icon="cancel"
+                    iconColor="#EF4444"
+                    iconBgColor="#FEF2F2">
+                </app-stat-card>
+            }
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <h2>Payment History</h2>
+        <div class="filters">
+            <mat-form-field appearance="outline">
+                <mat-label>Filter by Status</mat-label>
+                <mat-select (selectionChange)="onStatusFilterChange($event.value)" [value]="statusFilter()">
+                    <mat-option value="">All Payments</mat-option>
+                    <mat-option value="paid">Paid</mat-option>
+                    <mat-option value="pending">Pending</mat-option>
+                    <mat-option value="failed">Failed</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-container">
+        <table mat-table [dataSource]="getPaginatedData()" class="paiement-table">
+            <!-- Date Column -->
+            <ng-container matColumnDef="date">
+                <th mat-header-cell *matHeaderCellDef>Date</th>
+                <td mat-cell *matCellDef="let element">{{ formatDate(element.date) }}</td>
+            </ng-container>
+
+            <!-- Description Column -->
+            <ng-container matColumnDef="description">
+                <th mat-header-cell *matHeaderCellDef>Description</th>
+                <td mat-cell *matCellDef="let element">
+                    <div class="description-cell">
+                        <span class="main-text">{{ element.description }}</span>
+                        @if (element.linkedEntrepriseId) {
+                            <span class="meta-text">Entreprise ID: {{ element.linkedEntrepriseId }}</span>
+                        }
+                        @if (element.linkedUserId) {
+                            <span class="meta-text">User ID: {{ element.linkedUserId }}</span>
+                        }
+                    </div>
+                </td>
+            </ng-container>
+
+            <!-- Amount Column -->
+            <ng-container matColumnDef="amount">
+                <th mat-header-cell *matHeaderCellDef>Amount</th>
+                <td mat-cell *matCellDef="let element">
+                    <span class="amount">€{{ element.amount.toFixed(2) }}</span>
+                </td>
+            </ng-container>
+
+            <!-- Status Column -->
+            <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let element">
+                    <mat-chip-set aria-label="Status">
+                        <mat-chip selected [class]="'status-' + element.status">
+                            {{ element.status | uppercase }}
+                        </mat-chip>
+                    </mat-chip-set>
+                </td>
+            </ng-container>
+
+            <!-- Method Column -->
+            <ng-container matColumnDef="method">
+                <th mat-header-cell *matHeaderCellDef>Method</th>
+                <td mat-cell *matCellDef="let element">
+                    @if (element.paymentMethod === 'card') {
+                        <span class="badge badge-primary">
+                            <mat-icon>credit_card</mat-icon>
+                            Card
+                        </span>
+                    } @else if (element.paymentMethod === 'transfer') {
+                        <span class="badge badge-info">
+                            <mat-icon>account_balance</mat-icon>
+                            Transfer
+                        </span>
+                    } @else if (element.paymentMethod === 'cheque') {
+                        <span class="badge badge-secondary">
+                            <mat-icon>description</mat-icon>
+                            Cheque
+                        </span>
+                    } @else {
+                        <span class="badge badge-secondary">Other</span>
+                    }
+                </td>
+            </ng-container>
+
+            <!-- Reference Column -->
+            <ng-container matColumnDef="reference">
+                <th mat-header-cell *matHeaderCellDef>Reference</th>
+                <td mat-cell *matCellDef="let element">
+                    <span class="reference" [title]="element.transactionId">{{ element.transactionId }}</span>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </div>
+
+    <mat-paginator 
+        [length]="totalItems()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[5, 10, 25]"
+        (page)="onPageChange($event)">
+    </mat-paginator>
+</div>

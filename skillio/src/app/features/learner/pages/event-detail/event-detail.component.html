@@ -1,0 +1,46 @@
+<div class="event-detail-container" *ngIf="event">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <mat-card class="event-hero-card">
+                    <img [src]="event.thumbnail" [alt]="event.title" class="hero-img">
+                    <mat-card-content class="hero-body">
+                        <span class="type-badge" [ngClass]="event.type.toLowerCase()">{{ event.type }}</span>
+                        <h1 class="event-title">{{ event.title }}</h1>
+                        <p class="description">{{ event.description }}</p>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+
+            <div class="col-lg-4">
+                <mat-card class="registration-card">
+                    <mat-card-content>
+                        <div class="price-tag">{{ event.price === 0 ? 'FREE' : (event.price | currency) }}</div>
+                        <div class="detail-list">
+                            <div class="detail-item">
+                                <mat-icon>calendar_today</mat-icon>
+                                <span>{{ event.startDate | date:'fullDate' }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <mat-icon>schedule</mat-icon>
+                                <span>{{ event.startDate | date:'shortTime' }} ({{ event.duration }} min)</span>
+                            </div>
+                            <div class="detail-item">
+                                <mat-icon>location_on</mat-icon>
+                                <span>{{ event.location }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <mat-icon>people</mat-icon>
+                                <span>{{ event.spotsAvailable }} / {{ event.spotsTotal }} spots available</span>
+                            </div>
+                        </div>
+                        <button mat-raised-button color="primary" class="register-btn"
+                            [disabled]="event.spotsAvailable === 0">
+                            {{ event.spotsAvailable > 0 ? 'Register Now' : 'Event Full' }}
+                        </button>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    </div>
+</div>

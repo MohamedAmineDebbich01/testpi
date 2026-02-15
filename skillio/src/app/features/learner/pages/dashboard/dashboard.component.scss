@@ -1,0 +1,309 @@
+@import '../../../../../styles.scss';
+
+.quick-actions-card {
+    margin-bottom: $space-8;
+
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: $space-4;
+        margin-top: $space-4;
+
+        .action-btn {
+            background: $gray-50;
+            border: 1px solid $gray-200;
+            border-radius: $radius-lg;
+            padding: $space-5;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: $space-2;
+
+            mat-icon {
+                font-size: 32px;
+                width: 32px;
+                height: 32px;
+                color: $primary-500;
+            }
+
+            span {
+                display: block;
+                font-size: 14px;
+                font-weight: 500;
+                color: $gray-900;
+            }
+
+            &:hover {
+                background: $primary-500;
+                border-color: $primary-500;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+
+                mat-icon,
+                span {
+                    color: white;
+                }
+            }
+        }
+    }
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-8;
+
+    @media (min-width: 1024px) {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .section-col {
+        display: flex;
+        flex-direction: column;
+        gap: $space-5;
+    }
+
+    .course-card {
+        transition: all 0.2s;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: $shadow-lg;
+        }
+
+        .course-card-content {
+            display: flex;
+            gap: $space-4;
+
+            @media (max-width: 768px) {
+                flex-direction: column;
+            }
+
+            .course-thumbnail {
+                width: 200px;
+                height: 120px;
+                object-fit: cover;
+                border-radius: $radius-md;
+                flex-shrink: 0;
+
+                @media (max-width: 768px) {
+                    width: 100%;
+                    height: 180px;
+                }
+            }
+
+            .course-info {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+
+                .course-category {
+                    display: inline-block;
+                    background: $primary-50;
+                    color: $primary-600;
+                    padding: 4px 12px;
+                    border-radius: $radius-sm;
+                    font-size: 12px;
+                    font-weight: 600;
+                    width: fit-content;
+                    margin-bottom: $space-2;
+                }
+
+                .course-title {
+                    font-size: 18px;
+                    font-weight: 600;
+                    margin: 0 0 $space-2 0;
+                    color: $gray-900;
+                }
+
+                .course-instructor {
+                    display: flex;
+                    align-items: center;
+                    gap: $space-1;
+                    font-size: 14px;
+                    color: $gray-600;
+                    margin: 0 0 $space-4 0;
+
+                    mat-icon {
+                        font-size: 16px;
+                        width: 16px;
+                        height: 16px;
+                    }
+                }
+
+                .course-progress {
+                    margin-bottom: $space-4;
+
+                    .progress-info {
+                        display: flex;
+                        justify-content: space-between;
+                        margin-bottom: $space-2;
+                        font-size: 14px;
+                        color: $gray-600;
+
+                        .progress-percent {
+                            font-weight: 600;
+                            color: $primary-600;
+                        }
+                    }
+
+                    mat-progress-bar {
+                        height: 8px;
+                        border-radius: 4px;
+                    }
+                }
+
+                .continue-btn {
+                    align-self: flex-start;
+
+                    mat-icon {
+                        margin-left: $space-2;
+                    }
+                }
+            }
+        }
+    }
+
+    .activity-card,
+    .events-card {
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+
+            .activity-item {
+                display: flex;
+                gap: $space-4;
+                padding: $space-4 0;
+                border-bottom: 1px solid $gray-100;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                .activity-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+
+                    &.enrollment {
+                        background: $primary-50;
+                        color: $primary-500;
+                    }
+
+                    &.completion {
+                        background: $success-50;
+                        color: $success-500;
+                    }
+
+                    &.certificate {
+                        background: $warning-50;
+                        color: $warning-500;
+                    }
+
+                    &.achievement {
+                        background: #F5F3FF;
+                        color: #8B5CF6;
+                    }
+
+                    mat-icon {
+                        font-size: 20px;
+                        width: 20px;
+                        height: 20px;
+                    }
+                }
+
+                .activity-content {
+                    flex: 1;
+
+                    .activity-title {
+                        font-size: 14px;
+                        font-weight: 600;
+                        color: $gray-900;
+                        margin: 0 0 4px 0;
+                    }
+
+                    .activity-description {
+                        font-size: 13px;
+                        color: $gray-600;
+                        margin: 0 0 4px 0;
+                    }
+
+                    .activity-time {
+                        font-size: 12px;
+                        color: $gray-500;
+                    }
+                }
+            }
+        }
+
+        .event-item {
+            display: flex;
+            gap: $space-4;
+            padding: $space-4 0;
+
+            .event-date {
+                width: 60px;
+                height: 60px;
+                background: $primary-50;
+                border-radius: $radius-md;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+
+                .day {
+                    font-size: 24px;
+                    font-weight: 700;
+                    color: $primary-600;
+                    line-height: 1;
+                }
+
+                .month {
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: $primary-600;
+                    text-transform: uppercase;
+                }
+            }
+
+            .event-info {
+                flex: 1;
+
+                h4 {
+                    font-size: 15px;
+                    font-weight: 600;
+                    margin: 0 0 4px 0;
+                    color: $gray-900;
+                }
+
+                p {
+                    font-size: 13px;
+                    color: $gray-600;
+                    margin: 0 0 8px 0;
+                }
+
+                .event-time {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    font-size: 12px;
+                    color: $gray-500;
+
+                    mat-icon {
+                        font-size: 14px;
+                        width: 14px;
+                        height: 14px;
+                    }
+                }
+            }
+        }
+    }
+}

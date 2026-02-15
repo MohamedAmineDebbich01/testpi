@@ -1,0 +1,50 @@
+@import '../../../../styles.scss';
+
+.abonnement-paiement-container {
+  padding: $space-6;
+  background-color: $gray-50;
+  min-height: 100vh;
+
+  .page-header {
+    margin-bottom: $space-8;
+
+    h1 {
+      margin: 0;
+      font-size: $h1-size;
+      font-weight: $h1-weight;
+      color: $gray-900;
+    }
+
+    .subtitle {
+      margin: $space-2 0 0 0;
+      color: $text-secondary;
+      font-size: $small-size;
+    }
+  }
+
+  .tab-group {
+    background-color: white;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    overflow: hidden;
+
+    ::ng-deep {
+      .mat-mdc-tab-labels {
+        background-color: $gray-50;
+        border-bottom: 2px solid $gray-200;
+      }
+
+      .mat-mdc-tab {
+        min-width: 200px;
+
+        .tab-icon {
+          margin-right: $space-2;
+        }
+      }
+
+      .mat-mdc-tab-body-content {
+        padding: $space-6;
+      }
+    }
+  }
+}

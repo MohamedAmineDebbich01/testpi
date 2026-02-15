@@ -1,0 +1,75 @@
+@import '../../../../../styles.scss';
+
+.students-page {
+    padding: 24px;
+
+    .header {
+        margin-bottom: 24px;
+
+        h1 {
+            margin-bottom: 8px;
+        }
+    }
+
+    .filters {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 24px;
+
+        .search-field {
+            flex: 1;
+        }
+
+        .filter-select {
+            width: 200px;
+        }
+    }
+
+    table {
+        width: 100%;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+
+        th.mat-header-cell {
+            background: $gray-50;
+            color: $gray-600;
+            font-weight: 600;
+            padding: 16px;
+        }
+
+        td.mat-cell {
+            padding: 16px;
+            color: $gray-900;
+            border-bottom: 1px solid $gray-100;
+        }
+
+        .student-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .student-name {
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+
+            &.active {
+                background: #DEF7EC;
+                color: #03543F;
+            }
+
+            &.inactive {
+                background: #F3F4F6;
+                color: #374151;
+            }
+        }
+    }
+}

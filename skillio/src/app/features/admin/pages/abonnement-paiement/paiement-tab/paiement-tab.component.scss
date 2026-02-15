@@ -1,0 +1,154 @@
+@import '../../../../../../styles.scss';
+
+.paiement-tab {
+  .summary-section {
+    margin-bottom: $space-8;
+
+    h2 {
+      margin: 0 0 $space-6 0;
+      font-size: $h2-size;
+      font-weight: $h2-weight;
+      color: $gray-900;
+    }
+
+    .stat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: $space-6;
+    }
+  }
+
+  .filter-section {
+    margin-bottom: $space-6;
+
+    h2 {
+      margin: 0 0 $space-4 0;
+      font-size: $h2-size;
+      font-weight: $h2-weight;
+      color: $gray-900;
+    }
+
+    .filters {
+      display: flex;
+      gap: $space-4;
+
+      mat-form-field {
+        min-width: 200px;
+      }
+    }
+  }
+
+  .table-container {
+    background-color: white;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    overflow: hidden;
+    margin-bottom: $space-6;
+
+    .paiement-table {
+      width: 100%;
+
+      th {
+        background-color: $gray-50;
+        font-weight: 600;
+        color: $text-primary;
+        border-bottom: 2px solid $gray-200;
+      }
+
+      td {
+        padding: $space-4;
+        border-bottom: 1px solid $gray-200;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover {
+        background-color: $gray-50;
+      }
+
+      .description-cell {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+
+        .main-text {
+          font-weight: 500;
+          color: $gray-900;
+        }
+
+        .meta-text {
+          font-size: $small-size;
+          color: $text-secondary;
+        }
+      }
+
+      .amount {
+        font-weight: 700;
+        font-size: 16px;
+        color: $primary-600;
+      }
+
+      .status-paid {
+        background-color: $success-100 !important;
+        color: $success-700 !important;
+      }
+
+      .status-pending {
+        background-color: $warning-100 !important;
+        color: $warning-700 !important;
+      }
+
+      .status-failed {
+        background-color: $danger-100 !important;
+        color: $danger-700 !important;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: $space-1;
+        padding: $space-2 $space-3;
+        border-radius: $radius-sm;
+        font-size: 12px;
+        font-weight: 600;
+
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+        }
+
+        &.badge-primary {
+          background-color: $primary-100;
+          color: $primary-700;
+        }
+
+        &.badge-info {
+          background-color: #E0F2FE;
+          color: #0369A1;
+        }
+
+        &.badge-secondary {
+          background-color: $gray-100;
+          color: $gray-700;
+        }
+      }
+
+      .reference {
+        font-family: monospace;
+        font-size: 12px;
+        color: $gray-600;
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+      }
+    }
+  }
+
+  mat-paginator {
+    border-top: 1px solid $gray-200;
+  }
+}
